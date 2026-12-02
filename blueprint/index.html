@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint BUNGO</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2C4A3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BUNGO Blueprint">
+<style>
+:root{--g:#2C4A3E;--g2:#3D6152;--g3:#E4EDE7;--cream:#F8F6F1;--beige:#EFEBE5;--ink:#1F2A25;--ink2:#56625B;--line:#DDD8CF;--plum:#4B3D6E;--plum2:#ECE8F3;--gold:#A8864E;--red:#9B3B3B;
+--serif:"Source Serif 4","Source Serif Pro",Georgia,serif;--sans:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--g)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.15}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.topbar{background:var(--g);color:#fff;font-size:14.5px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;flex-wrap:wrap}
+header.site{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:28px;min-height:70px}
+.logo{text-decoration:none;color:var(--g);text-align:center;line-height:1;flex:none}
+.logo b{display:block;font-family:var(--serif);letter-spacing:.32em;font-size:24px;font-weight:600}
+.logo small{display:block;font-size:9.5px;letter-spacing:.42em;color:var(--gold);margin-top:5px}
+nav.toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover{background:var(--g3)}
+.hero{position:relative;overflow:hidden;min-height:520px;display:grid;align-items:center}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,246,241,.97) 0%,rgba(248,246,241,.86) 42%,rgba(248,246,241,0) 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:56px;padding-bottom:56px}
+.hero .in{max-width:560px;display:grid;gap:16px}
+.pill{justify-self:start;display:inline-block;background:var(--g3);color:var(--g);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(40px,5.4vw,64px);color:var(--g)}
+.hero p{margin:0;font-size:19px;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.meta b{color:var(--g)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.alt{background:#fff}
+.sh{display:grid;gap:8px;margin-bottom:28px;max-width:760px}
+.sh .no{font-family:var(--serif);color:var(--gold);font-size:15px;font-weight:600;letter-spacing:.08em}
+.sh h2{font-size:clamp(28px,3.4vw,40px);color:var(--g)}
+.sh p{margin:0;color:var(--ink2)}
+.decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:6px;align-content:start}
+.dc.on{border:2px solid var(--g)}
+.dc.off{background:var(--beige);color:var(--ink2)}
+.dc h3{font-size:19px}
+.dc p{margin:0;font-size:15.5px;color:var(--ink2)}
+.tag{justify-self:start;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.tag.y{background:var(--g);color:#fff}.tag.n{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.assets{display:grid;gap:22px}
+.asset{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px}
+.asset:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.asset:nth-child(even) .shot{order:2}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,30,25,.1);background:#fff}
+.asset .tx{display:grid;gap:12px}
+.asset h3{font-size:26px;color:var(--g)}
+.asset p{margin:0;color:var(--ink2)}
+ul.ck{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
+ul.ck li{padding-left:24px;position:relative}
+ul.ck li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(-45deg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--g);color:#fff;text-decoration:none;font-weight:600}
+.btn.o{background:var(--g3);color:var(--g);border:1px solid var(--g)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--beige);font-weight:600;font-size:14px;color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid}
+.pc img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.pc div{padding:14px 16px;display:grid;gap:2px}
+.pc b{font-family:var(--serif);font-size:19px}
+.pc span{color:var(--ink2);font-size:15px}
+.pc strong{color:var(--g);font-size:20px;font-family:var(--serif)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.card h3{font-size:21px;color:var(--g)}
+.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:grid;gap:4px;align-content:start;position:relative;counter-increment:f}
+.flow div::before{content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
+.flow b{font-size:15.5px}.flow span{font-size:14px;color:var(--ink2)}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start;border-top:5px solid var(--c,var(--g))}
+.ph small{color:var(--gold);font-weight:700;letter-spacing:.06em}
+.ph h3{font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--g);color:#fff;border-radius:18px;padding:18px}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1}
+.kpi span{font-size:14px;opacity:.85}
+.todo{display:grid;gap:10px}
+.td{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.td i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);margin-top:2px}
+.td b{display:block}.td span{color:var(--ink2);font-size:15px}
+.td em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hi{background:#FBEDEC;color:var(--red)}.md{background:#FBF4E4;color:#8A6A2E}.lo{background:var(--g3);color:var(--g)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{background:var(--plum2);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.rule b{color:var(--plum)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.arch a{display:grid;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.arch a:hover{border-color:var(--g)}
+.arch b{color:var(--g)}.arch span{font-size:14px;color:var(--ink2)}
+.arch a.old{background:var(--beige)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.gallery img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+footer{background:var(--g);color:#fff;padding:36px 0;font-size:14.5px}
+footer p{margin:0 0 6px;opacity:.9}
+@media(max-width:900px){.asset,.asset:nth-child(even){grid-template-columns:1fr}.asset:nth-child(even) .shot{order:0}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.two,.phase{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{padding:0 18px}section{padding:48px 0}.hero{min-height:0}.hero::after{background:linear-gradient(180deg,rgba(248,246,241,.96) 0%,rgba(248,246,241,.9) 60%,rgba(248,246,241,.4) 100%)}.prod{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.td{grid-template-columns:auto minmax(0,1fr)}.td em{grid-column:2;justify-self:start}header.site .wrap{gap:14px}.logo b{font-size:20px}th,td{padding:10px}}
+@media print{header.site{position:static}nav.toc{display:none}section{break-inside:avoid-page}}
+.launch{background:var(--g);color:#fff;padding:34px 0 40px}.launch h2{color:#fff;font-size:26px}.launch .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.lbtn{display:inline-flex;align-items:center;gap:8px;background:#F8F6F1;color:var(--g);border:0;font:600 15px var(--sans);padding:12px 18px;border-radius:999px;cursor:pointer;text-decoration:none}
+.lbtn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.lgrid a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:3px}
+.lgrid a:hover{border-color:#fff}.lgrid b{font-size:16px}.lgrid span{font-size:13px;opacity:.8}.lgrid i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;align-self:flex-start;padding:2px 7px;border-radius:99px;background:#A8864E;color:#fff}.lgrid i.p{background:rgba(255,255,255,.18)}
+.lgh{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.75;margin-top:22px}
+.how{display:none;margin-top:12px;background:rgba(0,0,0,.18);border-radius:12px;padding:14px 16px;font-size:14.5px;max-width:620px}.how.on{display:block}.how ol{margin:4px 0 8px;padding-left:20px}
+@media(max-width:860px){.lgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.lgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Blueprint Final · Projek BUNGO</span><span>Dikemas kini 2 Disember 2026 · Laman LIVE</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="#top"><b>BUNGO</b><small>MALAYSIA</small></a>
+  <nav class="toc" aria-label="Kandungan">
+    <a href="#keputusan">Keputusan</a><a href="#aset">3 Aset</a><a href="#produk">Produk</a><a href="#jenama">Jenama</a><a href="#aliran">Aliran jualan</a><a href="#infak">Infak</a><a href="#marketing">Marketing</a><a href="#belum">Belum selesai</a><a href="#arkib">Arkib</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <img src="img/hero-melur.jpg" alt="Botol BUNGO Melur di atas meja">
+  <div class="wrap"><div class="in">
+    <span class="pill">Blueprint Final</span>
+    <h1>Pelan lengkap BUNGO, versi kedua</h1>
+    <p>Wangian rumah daripada lima bunga Nusantara, dijual sebagai hadiah premium dan peringatan untuk berselawat. 10% setiap jualan diinfakkan. Halaman ini menjadi rujukan tunggal pasukan mulai hari ini.</p>
+    <div class="meta"><span>Pengasas: <b>Haji Mohd Ridhuan Yahya</b></span><span><b>3</b> produk</span><span>Infak <b>10%</b></span><span><b>#AlwaysSelawat</b></span></div>
+  </div></div>
+</div>
+
+<section class="launch"><div class="wrap">
+ <h2>Semua pautan BUNGO</h2>
+ <div class="row"><button class="lbtn" id="inst" type="button">＋ Simpan ke skrin utama</button><a class="lbtn o" href="#keputusan">Baca blueprint ↓</a></div>
+ <div class="how" id="how"><div id="howIos"><b>iPhone (Safari)</b><ol><li>Tekan butang <b>Kongsi</b>.</li><li>Pilih <b>Tambah ke Skrin Utama</b> → <b>Tambah</b>.</li></ol></div><div id="howAnd"><b>Android (Chrome)</b><ol><li>Tekan menu <b>⋮</b>.</li><li>Pilih <b>Tambah ke skrin utama</b> → <b>Tambah</b>.</li></ol></div></div>
+ <div class="lgh">LAMAN AWAM — LIVE</div><div class="lgrid"><a href="../index.html" target="_blank" rel="noopener"><i class="">LIVE</i><b>Kedai BUNGO (v2)</b><span>Laman kedai utama: reed diffuser, pati, set 5 bunga.</span></a><a href="../landing/index.html" target="_blank" rel="noopener"><i class="">LIVE</i><b>Landing Page Jualan (v2)</b><span>Untuk iklan: tempah terus.</span></a><a href="../diffuser/index.html" target="_blank" rel="noopener"><i class="">LIVE</i><b>Laman Reed Diffuser (asal)</b><span>Laman pertama BUNGO, tidak diubah.</span></a></div>
+ <div class="lgh">DALAMAN — PERIBADI (log masuk Claude)</div><div class="lgrid"><a href="https://claude.ai/artifact/1jekoJbjoHRiZREWqtC4So" target="_blank" rel="noopener"><i class="p">PERIBADI</i><b>HQ BUNGO — Dashboard</b><span>Jualan, marketing & bajet iklan.</span></a><a href="https://claude.ai/artifact/8ZZTt5cwk8bG6EC59Lyih1" target="_blank" rel="noopener"><i class="p">PERIBADI</i><b>HQ BUNGO — Dashboard v2</b><span>Jualan & marketing.</span></a><a href="https://claude.ai/artifact/DspHJ4qZbRRwPaoFoVFnhW" target="_blank" rel="noopener"><i class="p">PERIBADI</i><b>Kajian Pasaran & Pelan Marketing</b><span>Dokumen strategi BUNGO.</span></a><a href="https://claude.ai/artifact/D3N1WXhWPoLx1wTGmG7RJm" target="_blank" rel="noopener"><i class="p">PERIBADI</i><b>Mock-up Reed Diffuser</b><span>Kanvas reka bentuk botol & kotak.</span></a></div>
+</div></section>
+<section id="keputusan">
+ <div class="wrap">
+  <div class="sh"><span class="no">01 · KEPUTUSAN</span><h2>Versi kedua ialah versi final</h2><p>Semua kerja baharu dibuat pada tiga aset versi kedua. Aset versi pertama disimpan sebagai arkib sahaja dan tidak digunakan untuk iklan atau jualan.</p></div>
+  <div class="decide">
+    <div class="dc on"><span class="tag y">Guna</span><h3>Laman web v2</h3><p>Kedai penuh: katalog, halaman produk, troli, checkout dengan pilihan infak, bahagian Belajar dan Soalan Lazim.</p></div>
+    <div class="dc on"><span class="tag y">Guna</span><h3>Landing page baharu</h3><p>Satu halaman untuk trafik iklan. Pilih produk, pilih infak dan tempah tanpa keluar halaman.</p></div>
+    <div class="dc on"><span class="tag y">Guna</span><h3>Dashboard HQ BUNGO</h3><p>Jualan, produk, marketing, bajet iklan dan infak untuk ketiga-tiga produk, dengan borang untuk pesanan, belanja iklan dan bajet.</p></div>
+    <div class="dc off"><span class="tag n">Arkib</span><h3>Web v1, LP v1, LP v2 lama, dashboard lama</h3><p>Dikekalkan untuk rujukan. Tidak dikemas kini lagi.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="aset" class="alt">
+ <div class="wrap">
+  <div class="sh"><span class="no">02 · TIGA ASET UTAMA</span><h2>Laman web, landing page dan dashboard</h2><p>Reka letak dan warna mengikut gaya kedai wangian antarabangsa: hijau tua, krim dan emas, dengan gambar produk sebagai tumpuan.</p></div>
+  <div class="assets">
+    <div class="asset">
+      <a class="shot" href="../index.html" target="_blank" rel="noopener"><img src="img/shot-web.jpg" alt="Laman utama laman web BUNGO v2"></a>
+      <div class="tx">
+        <h3>Laman web v2 · Kedai Wangian Bunga</h3>
+        <p>Rumah utama jenama. Pelanggan boleh membaca, membanding dan membeli.</p>
+        <ul class="ck">
+          <li>Menu besar: Kedai, Belajar, Tentang, Infak 10%, Set Hadiah 5 Bunga</li>
+          <li>11 produk dengan harga pada gambar, troli kekal selepas tutup pelayar</li>
+          <li>Botol 3D berpusing, bertukar antara reed dan pati setiap 20 saat</li>
+          <li>Checkout: pilih destinasi infak dan lihat pecahan harga</li>
+          <li>Dua bahasa, Melayu dan Inggeris</li>
+        </ul>
+        <div class="btns"><a class="btn" href="../index.html" target="_blank" rel="noopener">Buka laman web</a></div>
+      </div>
+    </div>
+    <div class="asset">
+      <a class="shot" href="../landing/index.html" target="_blank" rel="noopener"><img src="img/shot-lp.jpg" alt="Landing page jualan BUNGO"></a>
+      <div class="tx">
+        <h3>Landing page jualan</h3>
+        <p>Destinasi semua iklan TikTok, Facebook dan Google. Satu tujuan: pesanan.</p>
+        <ul class="ck">
+          <li>Harga tiga produk terus di bahagian atas</li>
+          <li>Borang tempahan dalam halaman, termasuk pilihan infak</li>
+          <li>Kenapa BUNGO, kajian bunga, hadis (menunggu semakan ustaz), Soalan Lazim</li>
+          <li>Butang utama: Tempah Set 5 Bunga</li>
+        </ul>
+        <div class="btns"><a class="btn" href="../landing/index.html" target="_blank" rel="noopener">Buka landing page</a></div>
+      </div>
+    </div>
+    <div class="asset">
+      <a class="shot" href="https://claude.ai/artifact/1jekoJbjoHRiZREWqtC4So" target="_blank" rel="noopener"><img src="img/shot-dash.jpg" alt="Dashboard HQ BUNGO dengan angka contoh"></a>
+      <div class="tx">
+        <h3>Dashboard HQ BUNGO</h3>
+        <p>Meja kawalan harian untuk Haji Ridhuan dan pasukan. Angka dalam gambar ialah contoh.</p>
+        <ul class="ck">
+          <li>Tab: Dashboard, Jualan, Produk, Marketing, Infak, + Data</li>
+          <li>ROAS setiap kempen produk dengan isyarat pump, pantau atau kurangkan</li>
+          <li>Bajet iklan bulanan: bajet, sudah dibelanja, baki, unjuran hujung bulan</li>
+          <li>Pelan bajet setiap produk: naikkan, kekalkan atau kurangkan, berapa %, dan bajet bulan depan</li>
+          <li>Top produk ikut ROAS dan top 5 produk jualan</li>
+          <li>Ranking produk, jualan ikut saluran dan bunga, infak ikut kategori</li>
+          <li>Borang pesanan, belanja iklan dan bajet; hanya editor boleh menyimpan</li>
+          <li>Tiada nama, telefon atau alamat pelanggan disimpan</li>
+        </ul>
+        <div class="btns"><a class="btn" href="https://claude.ai/artifact/1jekoJbjoHRiZREWqtC4So" target="_blank" rel="noopener">Buka dashboard</a></div>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section id="produk">
+ <div class="wrap">
+  <div class="sh"><span class="no">03 · PRODUK &amp; HARGA</span><h2>Tiga produk, lima bunga</h2><p>Melur, Kenanga, Cempaka, Tanjung dan Mawar. Setiap bunga ada kotak sendiri dengan reka bentuk yang sama: pastel, dua bahasa, ilustrasi bunga.</p></div>
+  <div class="prod">
+    <div class="pc"><img src="img/collection.jpg" alt="Koleksi Reed Diffuser BUNGO"><div><b>Reed Diffuser</b><span>150 ml · botol kaca, stik reed</span><strong>RM139</strong></div></div>
+    <div class="pc"><img src="img/pati-line.jpg" alt="Lima botol Pati Wangian ambar"><div><b>Pati Wangian sebotol</b><span>10 ml · botol penitis ambar gelap</span><strong>RM29.90</strong></div></div>
+    <div class="pc"><img src="img/pati-open.jpg" alt="Set Pati Wangian 5 Bunga dalam kotak terbuka"><div><b>Set Pati Wangian 5 Bunga</b><span>5 × 10 ml dalam satu kotak</span><strong>RM129</strong></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Produk</th><th>Saiz</th><th class="n">Harga</th><th class="n">Infak 10%</th><th>Peranan</th></tr></thead>
+    <tbody>
+      <tr><td>Reed Diffuser (5 bunga)</td><td>150 ml</td><td class="n">RM139.00</td><td class="n">RM13.90</td><td>Produk utama dan hadiah premium</td></tr>
+      <tr><td>Pati Wangian sebotol (5 bunga)</td><td>10 ml</td><td class="n">RM29.90</td><td class="n">RM2.99</td><td>Cubaan pertama, harga masuk rendah</td></tr>
+      <tr><td>Set Pati Wangian 5 Bunga</td><td>5 × 10 ml</td><td class="n">RM129.00</td><td class="n">RM12.90</td><td>Hadiah, hantaran, Raya. Jimat RM20.50 (14%) berbanding RM149.50</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--ink2);font-size:15px;margin:14px 0 0">Pati Wangian: 3–5 titis ke dalam air diffuser atau humidifier. Dakwaan "larut air" dan "tanpa alkohol" hanya dipaparkan selepas disahkan kilang secara bertulis.</p>
+ </div>
+</section>
+
+<section id="jenama" class="alt">
+ <div class="wrap">
+  <div class="sh"><span class="no">04 · JENAMA &amp; PASARAN</span><h2>Kenapa BUNGO boleh menang</h2><p>Kekuatan BUNGO ialah jenama Haji Ridhuan, #AlwaysSelawat dan bunga warisan, bukan perkataan "organik".</p></div>
+  <div class="two">
+    <div class="card"><h3>Kedudukan</h3>
+      <ul class="ck">
+        <li><b>Bunga warisan:</b> melur, kenanga, cempaka, tanjung dan mawar, yang tiada pada jenama lain</li>
+        <li><b>Amalan:</b> setiap kotak mengingatkan untuk berselawat</li>
+        <li><b>Hadiah premium:</b> RM139 setanding jenama premium (RM128–149), jauh di atas pasaran massa (RM35–40)</li>
+        <li><b>Infak 10%:</b> pelanggan memilih ke mana infaknya pergi</li>
+      </ul></div>
+    <div class="card"><h3>Pembeli sasaran</h3>
+      <ul class="ck">
+        <li>Pengikut Always Selawat: wanita dan keluarga, 35 tahun ke atas</li>
+        <li>Pembeli hadiah: hantaran, Raya, rumah baru</li>
+        <li>Hadiah korporat, surau dan masjid</li>
+        <li>Fasa kemudian: Brunei, Singapura, Indonesia</li>
+      </ul>
+      <p>Pasaran reed diffuser dunia dijangka USD 1.26 bilion menjelang 2032; wangian bunga sekitar 24% daripadanya. Butiran dan sumber dalam dokumen kajian pasaran.</p></div>
+  </div>
+  <div class="gallery">
+    <img src="img/inbox-mawar.jpg" alt="Mawar dalam kotak">
+    <img src="img/corner-duo.jpg" alt="Dua botol di sudut rumah">
+    <img src="img/collection.jpg" alt="Koleksi lima bunga">
+    <img src="img/pati-line.jpg" alt="Barisan Pati Wangian">
+  </div>
+ </div>
+</section>
+
+<section id="aliran">
+ <div class="wrap">
+  <div class="sh"><span class="no">05 · ALIRAN JUALAN</span><h2>Dari iklan ke dashboard</h2><p>Setiap pesanan melalui laluan yang sama, supaya setiap ringgit iklan dan setiap ringgit infak boleh dijejak.</p></div>
+  <div class="flow">
+    <div><b>Kandungan</b><span>Video Haji Ridhuan, #AlwaysSelawat, kisah bunga</span></div>
+    <div><b>Iklan</b><span>Meta, TikTok, Google ikut kempen produk</span></div>
+    <div><b>Landing page</b><span>Atau laman web v2 untuk pembeli yang mahu membaca dahulu</span></div>
+    <div><b>Bayar</b><span>FPX, kad, e-dompet; pilih destinasi infak</span></div>
+    <div><b>Hantar</b><span>Seluruh Malaysia dalam kotak hadiah</span></div>
+    <div><b>Dashboard</b><span>Pesanan dan belanja iklan direkod, ROAS dikira</span></div>
+  </div>
+  <div class="tbl" style="margin-top:22px"><table>
+    <thead><tr><th>Saluran</th><th>Peranan</th><th>Infak</th></tr></thead>
+    <tbody>
+      <tr><td>Landing page</td><td>Destinasi iklan berbayar</td><td>Pelanggan pilih; boleh dipecah terus oleh gateway</td></tr>
+      <tr><td>Laman web v2</td><td>Kedai penuh, carian organik, pembeli hadiah</td><td>Pelanggan pilih; boleh dipecah terus oleh gateway</td></tr>
+      <tr><td>TikTok Shop, Shopee</td><td>Jualan dalam platform, ulasan pembeli</td><td>BUNGO salurkan sendiri setiap bulan</td></tr>
+      <tr><td>Facebook, WhatsApp</td><td>Pesanan terus dan korporat</td><td>BUNGO salurkan sendiri setiap bulan</td></tr>
+    </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="infak" class="alt">
+ <div class="wrap">
+  <div class="sh"><span class="no">06 · INFAK 10%</span><h2>Infak daripada jualan, bukan daripada keuntungan</h2><p>Pada checkout, pelanggan memilih satu daripada tiga destinasi dan melihat pecahan harga, contohnya RM125.10 produk dan RM13.90 infak bagi Reed Diffuser.</p></div>
+  <div class="two">
+    <div class="card"><h3>Tiga destinasi</h3>
+      <ul class="ck">
+        <li><b>Sekolah tahfiz</b></li>
+        <li><b>Wakaf negeri</b> melalui Majlis Agama Islam Negeri, pemegang amanah tunggal wakaf</li>
+        <li><b>Anak yatim</b></li>
+      </ul>
+      <p>Resit potongan cukai hanya boleh dikeluarkan oleh badan yang diluluskan LHDN di bawah subseksyen 44(6).</p></div>
+    <div class="card"><h3>Pecahan bayaran</h3>
+      <p>Gateway berlesen dengan fungsi split payment (contohnya Billplz Split Rule atau Xendit xenPlatform) boleh menghantar 10% terus kepada badan penerima tanpa masuk akaun syarikat. Setiap badan penerima perlu akaun di gateway itu.</p>
+      <p>Struktur ini perlu disahkan oleh akauntan dan ejen cukai sebelum dilaksanakan.</p></div>
+  </div>
+  <div class="gallery" style="grid-template-columns:1fr;max-width:720px"><img src="img/shot-infak.jpg" alt="Halaman Infak 10% di laman web v2" style="aspect-ratio:auto;border:1px solid var(--line)"></div>
+ </div>
+</section>
+
+<section id="marketing">
+ <div class="wrap">
+  <div class="sh"><span class="no">07 · MARKETING &amp; PELANCARAN</span><h2>Pelan 90 hari</h2><p>Pengasas di hadapan. Kandungan selawat dan kisah bunga dahulu, iklan berbayar kemudian untuk menguatkan yang sudah berjalan.</p></div>
+  <div class="phase">
+    <div class="ph" style="--c:var(--g)"><small>HARI 1–30</small><h3>Sedia produk</h3>
+      <ul class="ck"><li>Sahkan formula, saiz dan dakwaan dengan kilang</li><li>Uji sampel 2–4 minggu</li><li>SSM, MyIPO; halal jika mahu memakai logo</li><li>Teaser dan senarai menunggu</li></ul></div>
+    <div class="ph" style="--c:var(--gold)"><small>HARI 31–60</small><h3>Soft launch</h3>
+      <ul class="ck"><li>Pra-tempahan 300–500 unit</li><li>Buka landing page, laman web v2, TikTok Shop, Shopee</li><li>Kongsi ulasan pembeli awal yang sebenar</li><li>Mula rekod setiap pesanan dalam dashboard</li></ul></div>
+    <div class="ph" style="--c:var(--plum)"><small>HARI 61–90</small><h3>Kembang</h3>
+      <ul class="ck"><li>Kempen Set 5 Bunga untuk hantaran dan Raya</li><li>Hadiah korporat, surau dan masjid</li><li>Program ejen satu tahap sahaja</li><li>Ikut pelan bajet di dashboard: naikkan bajet kempen ROAS 4x ke atas</li></ul></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>500</b><span>botol pada bulan pertama</span></div>
+    <div class="kpi"><b>4x</b><span>sasaran ROAS setiap kempen</span></div>
+    <div class="kpi"><b>25%</b><span>kadar beli semula</span></div>
+    <div class="kpi"><b>10,000</b><span>pengikut @bungo dalam 90 hari</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="belum" class="alt">
+ <div class="wrap">
+  <div class="sh"><span class="no">08 · BELUM SELESAI</span><h2>Senarai sebelum laman dibuka kepada awam</h2><p>Laman web dan landing page kini demo: troli dan checkout berfungsi, tetapi belum ada bayaran sebenar.</p></div>
+  <div class="todo">
+    <div class="td"><i></i><div><b>Pengesahan kilang</b><span>"Tanpa alkohol" dan "larut air" bagi Pati Wangian, senarai ramuan, kos sebotol (sasaran RM35–40 untuk reed)</span></div><em class="hi">Penting</em></div>
+    <div class="td"><i></i><div><b>Payment gateway dengan split payment</b><span>Pilih gateway, daftar badan penerima infak, sahkan dengan akauntan</span></div><em class="hi">Penting</em></div>
+    <div class="td"><i></i><div><b>Semakan hadis oleh ustaz</b><span>Semua hadis dan ayat pada laman web dan landing page</span></div><em class="hi">Penting</em></div>
+    <div class="td"><i></i><div><b>Domain dan hosting</b><span>Pindahkan laman web v2 dan landing page ke domain BUNGO sendiri</span></div><em class="md">Sebelum pelancaran</em></div>
+    <div class="td"><i></i><div><b>Maklumat syarikat</b><span>Alamat syarikat, talian pelanggan, polisi pemulangan dan privasi</span></div><em class="md">Sebelum pelancaran</em></div>
+    <div class="td"><i></i><div><b>SSM, MyIPO, halal</b><span>Logo halal hanya selepas lulus pensijilan</span></div><em class="md">Sebelum pelancaran</em></div>
+    <div class="td"><i></i><div><b>Gambar produk sebenar</b><span>Gantikan render 3D selepas sampel siap</span></div><em class="lo">Selepas sampel</em></div>
+    <div class="td"><i></i><div><b>Ulasan pembeli sebenar</b><span>Tambah selepas soft launch; tiada testimoni rekaan</span></div><em class="lo">Selepas soft launch</em></div>
+  </div>
+ </div>
+</section>
+
+<section id="peraturan">
+ <div class="wrap">
+  <div class="sh"><span class="no">09 · PERATURAN KANDUNGAN</span><h2>Apa yang tidak boleh didakwa</h2></div>
+  <div class="rules">
+    <div class="rule"><b>Tiada "organik" atau "tanpa kimia"</b> tanpa sijil.</div>
+    <div class="rule"><b>Tiada dakwaan perubatan</b> seperti menyembuhkan, merawat atau melegakan penyakit.</div>
+    <div class="rule"><b>Tiada testimoni rekaan.</b> Hanya ulasan pembeli sebenar dengan izin.</div>
+    <div class="rule"><b>Hadis dan ayat</b> dipaparkan hanya selepas disemak ustaz.</div>
+    <div class="rule"><b>Nama pengasas</b> ditulis "Haji Mohd Ridhuan Yahya"; tiada nama pengasas pada kotak.</div>
+    <div class="rule"><b>Data pelanggan</b> (nama, telefon, alamat) tidak dimasukkan ke dashboard.</div>
+  </div>
+ </div>
+</section>
+
+<section id="arkib" class="alt">
+ <div class="wrap">
+  <div class="sh"><span class="no">10 · BAHAN SOKONGAN &amp; ARKIB</span><h2>Semua bahan lain</h2><p>Deck BOD 18 slaid, mock-up kotak, render 3D dan kajian tetap terpakai. Aset kelabu ialah versi lama.</p></div>
+  <div class="arch">
+    <a href="https://claude.ai/artifact/7cz1ninNJBtpdhf1emUFo1" target="_blank" rel="noopener"><b>Blueprint BUNGO (perjalanan)</b><span>Deck BOD 18 slaid, render 3D, kotak, kajian split payment</span></a>
+    <a href="https://claude.ai/artifact/DspHJ4qZbRRwPaoFoVFnhW" target="_blank" rel="noopener"><b>Kajian pasaran &amp; pelan marketing</b><span>Pasaran, pesaing, harga, sumber</span></a>
+    <a href="https://claude.ai/artifact/D3N1WXhWPoLx1wTGmG7RJm" target="_blank" rel="noopener"><b>Mock-up kotak</b><span>Kotak lima bunga, dua bahasa</span></a>
+    <a class="old" href="../diffuser/index.html" target="_blank" rel="noopener"><b>Laman web v1</b><span>Arkib</span></a>
+    <a class="old" href="https://claude.ai/artifact/CvWiLcNUxCLvjqXW7mqrgt" target="_blank" rel="noopener"><b>Landing page v1</b><span>Arkib</span></a>
+    <a class="old" href="https://claude.ai/artifact/1fa2kGkC4FaLKsBqfwT1Gz" target="_blank" rel="noopener"><b>Landing page v2 (lama)</b><span>Arkib</span></a>
+    <a class="old" href="https://claude.ai/artifact/Xtuh8DsZRfgaWzeTX7q7SJ" target="_blank" rel="noopener"><b>Dashboard lama</b><span>Arkib, Reed Diffuser sahaja</span></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>BUNGO</b> · Blueprint Final · 24 November 2026</p>
+  <p>Pengasas: Haji Mohd Ridhuan Yahya. Angka jualan pada dashboard ialah contoh sehingga pesanan sebenar dimasukkan. Pautan ke aset lain hanya terbuka kepada orang yang telah dikongsi aset itu.</p>
+</div></footer>
+<script>{let ev=null;const b=document.getElementById('inst'),how=document.getElementById('how');
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){b.textContent='✓ Disimpan di skrin utama';b.disabled=true}
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios)document.getElementById('howAnd').style.display='none';else if(/android/i.test(navigator.userAgent))document.getElementById('howIos').style.display='none';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+b.addEventListener('click',async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null}else how.classList.toggle('on')});}</script>
+</body>
+</html>

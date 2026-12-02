@@ -1,0 +1,36 @@
+.lpnav{display:flex;gap:4px;flex:1}
+.lpnav a{padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;color:#3B4A43}
+.lpnav a:hover{background:var(--beige)}
+.btn.hdr{min-height:44px;padding:0 20px;font-size:15.5px}
+.chips3{display:flex;gap:10px;flex-wrap:wrap}
+.chips3 span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15.5px}
+.chips3 b{color:var(--g)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trust div{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid #EAE6DF;border-radius:18px;padding:16px}
+.trust i{width:48px;height:48px;border-radius:50%;background:var(--g3);display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--g)}
+.trust b{display:block;font-size:16.5px}.trust span{font-size:14.5px;color:var(--ink2)}
+.studies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.studies article{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #EAE6DF;display:grid;grid-template-rows:auto 1fr}
+.studies img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.studies div{padding:16px;display:grid;gap:8px;align-content:start}
+.studies h3{font-size:20px;color:var(--g)}
+.studies p{margin:0;font-size:15px;color:var(--ink2)}
+.order{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.olist{background:#fff;border-radius:22px;border:1px solid #EAE6DF;padding:8px 22px}
+.olist h3{font-family:var(--sans);font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 0 4px}
+.orow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.orow img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.orow b{display:block;font-size:17px}.orow small{color:var(--ink2);font-size:14.5px}
+.orow .save{color:var(--plum);font-weight:600}
+.orow[aria-disabled=true]{opacity:.5}
+.orow .step button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:20px}
+.orow .step output{min-width:34px;border:0}
+.panel{position:sticky;top:96px;display:grid;gap:18px}
+.done{background:#fff;border-radius:22px;padding:28px;border:1px solid #EAE6DF}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;justify-content:space-between;align-items:center;padding:10px 18px;z-index:70;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.sticky .btn{min-height:44px}
+.sticky b{font-size:19px}
+@media (max-width:1020px){.lpnav{display:none}.trust{grid-template-columns:1fr 1fr}.studies{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory}.studies article{scroll-snap-align:start}.order{grid-template-columns:1fr}.panel{position:static}}
+@media (max-width:640px){footer .low .wrap{grid-template-columns:1fr!important}.sticky.on{display:flex}body{padding-bottom:64px}.btn.hdr{display:none}.trust{grid-template-columns:1fr}.toast{bottom:80px}}
+.chips3 span span{background:none;border:0;padding:0;font-size:inherit;border-radius:0}
+.hero .wrap{padding-top:48px;padding-bottom:48px}

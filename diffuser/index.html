@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ms" data-l="bm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUNGO · Wangian Bunga</title>
+<meta name="description" content="BUNGO: penyebar wangian reed daripada bunga Nusantara. Melur, Kenanga, Mawar. Pra-tempah RM139. Pati Wangian RM29.90 sebotol, set 5 bunga RM129.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Amiri&display=swap">
+<style>
+/* VOICE occasion, hushed and exclusive: a gift box opened slowly
+   IDEA the page behaves like the BUNGO box itself: ivory paper, fine gold frame, one flower per panel
+   PICTURE full-bleed 3D render of Melur bottle and box; the five box fronts as the collection
+   COLOUR ivory ground, sage band, deep sage ink, champagne gold accent; each scent keeps its own pastel
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT laptop: picture full width with title in its quiet left corner; phone: title, picture, button */
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FBFAF6;--sage:#E3EADF;--sage2:#8FA582;--ink:#2F3A2E;--ink2:#56634F;--gold:#9E8150;--line:#D9D3C4;--rose:#F6EDEC;--butter:#F6F0DE}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:root[data-l=bm] .en,:root[data-l=en] .bm{display:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:28px}
+p{margin:0}
+.lead{font-size:17px;color:var(--ink2);max-width:58ch;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--ink);color:#FBFAF6;text-decoration:none;font:500 15px Jost,sans-serif;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#45533F}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--sage)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:600 26px "Cormorant Garamond",serif;letter-spacing:.18em;text-decoration:none}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--ink2)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{min-height:36px;min-width:44px;border:0;border-radius:999px;background:transparent;font:500 14px Jost,sans-serif;color:var(--ink2);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#E4EAE0;min-height:min(80svh,760px)}
+.hero img{width:100%;height:100%;min-height:460px;object-fit:cover;object-position:52% 60%}
+.hero .copy{align-self:center;padding:48px max(5vw,16px);display:grid;gap:22px;max-width:600px}
+.hero .copy .lead{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.price{font:500 15px Jost,sans-serif;color:var(--ink2)}
+.price b{font:600 26px "Cormorant Garamond",serif;color:var(--ink);margin-right:6px}
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--paper);padding:22px max(2vw,16px);text-align:center}
+.facts b{display:block;font:500 26px "Cormorant Garamond",serif}
+.facts span{font-size:14px;color:var(--ink2)}
+.facts b span{font-size:inherit;color:inherit}
+/* collection */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.scent{display:grid;gap:14px;align-content:start}
+.scent figure{margin:0;position:relative;border:1px solid var(--line);background:var(--paper);padding:10px}
+.scent img{aspect-ratio:420/1008;width:100%;object-fit:cover;object-position:top}
+.tag{position:absolute;top:18px;left:18px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff}
+.tag.soon{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.scent h3{font-style:italic}
+.scent .sub{font-size:14px;color:var(--gold);margin-top:-8px}
+.scent p{font-size:15px;color:var(--ink2);font-weight:300}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:8px;border:1px solid var(--line)}
+/* story */
+.story{background:var(--sage)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.word{font:500 clamp(64px,10vw,132px)/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--ink)}
+.word i{color:var(--gold);font-style:normal}
+.story .lead{color:var(--ink)}
+.stack{display:grid;gap:18px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boxes img{border:1px solid #CFD8CA;background:#fff}
+.boxes figcaption{font-size:13px;color:var(--ink2);margin-top:6px;text-align:center}
+.boxes figure{margin:0}
+/* ritual */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{background:var(--paper);border:1px solid var(--line);padding:28px;display:grid;gap:10px}
+.step svg{width:44px;height:44px;stroke:var(--sage2);fill:none;stroke-width:1.4}
+.step h3{font-size:24px}
+.step p{color:var(--ink2);font-weight:300}
+/* infak */
+.infak{background:var(--ink);color:#F3F0E8}
+.infak h2{color:#fff}
+.infak .lead{color:#D9DFD3}
+.pct{font:500 clamp(96px,16vw,200px)/.9 "Cormorant Garamond",serif;color:#D8C49A}
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.chan div{border:1px solid rgba(216,196,154,.4);padding:18px;font-size:15px;color:#E6E9E1}
+.chan b{display:block;font:500 22px "Cormorant Garamond",serif;color:#fff;margin-bottom:4px}
+/* selawat */
+.selawat{text-align:center;background:var(--paper)}
+.ar{font:400 clamp(30px,4.6vw,52px)/1.6 Amiri,serif;color:var(--ink);direction:rtl}
+.selawat .lead{margin:14px auto 0;max-width:46ch}
+.hash{margin-top:18px;color:var(--gold);font-weight:500;font-size:15px}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.gal figure{margin:0}
+.gal figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+/* order */
+.order{background:var(--butter)}
+.form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+input,select{font:16px Jost,sans-serif;min-height:48px;padding:0 14px;border:1px solid #CFC8B8;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.qty{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty:last-of-type{border-bottom:0}
+.qty .n{font:500 22px "Cormorant Garamond",serif}
+.qty .n small{display:block;font:400 13px Jost,sans-serif;color:var(--ink2)}
+.step-ctl{display:flex;align-items:center;gap:6px}
+.step-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #CFC8B8;background:#fff;font:400 20px Jost,sans-serif;color:var(--ink);cursor:pointer}
+.step-ctl output{min-width:28px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.sum{position:sticky;top:90px}
+.sum .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.sum .total b{font:600 34px "Cormorant Garamond",serif;white-space:nowrap}
+.line{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2)}
+.line span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--ink2)}
+.msg{display:none;background:var(--sage);border:1px solid #C9D3C3;padding:16px;border-radius:10px;font-size:14px;white-space:pre-wrap}
+.msg.on{display:block}
+.err{color:#8A3B3B;font-size:14px;min-height:1em}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay label{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid #CFC8B8;border-radius:12px;padding:14px;background:#fff;cursor:pointer;min-height:76px;color:var(--ink)}
+.pay label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#F3F6F1}
+.pay input{position:absolute;opacity:0;pointer-events:none}
+.pay b{font-weight:500;font-size:15px}
+.pay small{font-size:13px;color:var(--ink2)}
+.sec{font:500 20px "Cormorant Garamond",serif;color:var(--ink);margin-top:6px}
+.secure{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2)}
+.secure svg{width:16px;height:16px;stroke:var(--sage2);fill:none;stroke-width:1.6;flex:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)}
+.agree input{width:22px;min-height:22px;flex:none;margin-top:2px}
+.modal{position:fixed;inset:0;background:rgba(30,36,28,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:var(--paper);max-width:460px;width:100%;padding:28px;border-radius:16px;display:grid;gap:14px;max-height:90vh;overflow:auto}
+.demo{margin:0;font-size:13px;background:#F6EDEC;color:#6E4148;padding:8px 12px;border-radius:8px}
+.gw{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.amt{font:600 44px "Cormorant Garamond",serif;margin:0}
+.pm-box{display:grid;gap:8px;margin-top:12px}
+#stepPay{display:grid;gap:10px}
+#stepDone{display:grid;gap:12px;text-align:center;justify-items:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--sage);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px}
+.modal .dbox{max-width:760px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start}
+.dbox img{border:1px solid var(--line)}
+.dtext{display:grid;gap:12px}
+.dtext .sub{color:var(--gold);font-size:14px;margin-top:-6px}
+.scent figure{cursor:pointer}
+.scent figure:hover img{opacity:.92}
+.modal pre{white-space:pre-wrap;font:14px/1.5 Jost,sans-serif;background:var(--sage);padding:14px;border-radius:10px;margin:0}
+/* knowledge */
+.ilmu{background:var(--bg)}
+.path{margin:0;background:var(--paper);border:1px solid var(--line);padding:16px}
+.path svg{width:100%;height:auto;display:block}
+.fact{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.fact b{font:500 34px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.fact p{color:var(--ink2);font-weight:300}
+.cite{font-size:12px;color:var(--gold);text-decoration:none;margin-left:3px;vertical-align:super}
+.flist{display:grid;gap:18px}
+.fl>.stack{align-content:start}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);border:1px solid var(--line);background:#fff;padding:clamp(18px,3vw,32px);border-radius:4px}
+.fl .left{display:grid;gap:10px;align-content:start;padding:18px;border-radius:4px}
+.fl h3{font-size:34px;font-style:italic}
+.fl .lat{font-size:14px;color:var(--gold)}
+.fl .mood{font:500 20px "Cormorant Garamond",serif}
+.ev{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);width:max-content;max-width:100%}
+.ev i{display:inline-flex;gap:3px}
+.ev i span{width:8px;height:8px;border-radius:50%;background:#DCD6C8}
+.ev i span.on{background:var(--sage2)}
+.fl ul{margin:0;padding-left:18px;display:grid;gap:10px;color:var(--ink2);font-weight:300}
+.fl .fstory{color:var(--ink2);font-weight:300}
+.sunnah{background:#F4F1EA}
+.ayat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ay{background:#fff;border:1px solid var(--line);padding:24px;display:grid;gap:10px;align-content:start}
+.ay .ar{font-size:clamp(22px,2.4vw,28px);line-height:1.8;text-align:right}
+.ay .tr{font-weight:300;color:var(--ink)}
+.ay .ref{font-size:13px;color:var(--gold)}
+.ay .ref a{color:var(--gold)}
+.ay.wide{grid-column:1/-1}
+.day{list-style:none;margin:0 0 0 8px;padding:0;display:grid;border-left:2px solid var(--line)}
+.day li{display:grid;grid-template-columns:150px 170px minmax(0,1fr);gap:20px;padding:18px 0 18px 26px;position:relative;border-bottom:1px solid var(--line);align-items:start}
+.day li::before{content:"";position:absolute;left:-9px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--c,#8FA582);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.day .t{font:500 24px/1.1 "Cormorant Garamond",serif}
+.day .t small{display:block;font:400 13px Jost,sans-serif;color:var(--ink2);margin-top:4px}
+.day .sc{font-weight:500}
+.day p{color:var(--ink2);font-weight:300}
+.testi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tcard{margin:0;background:#fff;border:1px solid #CFD8CA;padding:20px;display:grid;gap:10px}
+.tph{aspect-ratio:4/3;border-radius:6px;background:repeating-linear-gradient(135deg,#F1F3EE 0 10px,#E8EDE4 10px 20px)}
+.tsk{height:10px;border-radius:5px;background:#E8EDE4}
+.tsk.s{width:70%}
+.tcard figcaption{display:flex;gap:12px;align-items:center;margin-top:6px;font-size:14px}
+.tcard small{display:block;color:var(--ink2);font-size:13px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#E3EADF;border:1px dashed #9FB096;flex:none}
+.src{font-size:14px;color:var(--ink2);padding-left:20px;display:grid;gap:6px;margin:12px 0 0}
+.src a{color:var(--ink)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:500 22px "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--ink2);font-weight:300;max-width:70ch}
+footer{background:var(--sage);padding:40px max(5vw,16px);font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media (max-width:980px){.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}.links{display:none}}
+@media (max-width:760px){
+ .fl,.ayat,.testi{grid-template-columns:minmax(0,1fr)}
+ .day li{grid-template-columns:minmax(0,1fr);gap:6px}
+ .dbox{grid-template-columns:minmax(0,1fr)}.dbox img{max-height:42vh;width:auto;justify-self:center}
+ .pay{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .copy{padding:32px max(5vw,16px) 24px;max-width:none}.hero img{height:auto;min-height:0;aspect-ratio:4/3}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two,.form,.gal{grid-template-columns:minmax(0,1fr)}
+ .steps,.chan{grid-template-columns:minmax(0,1fr)}
+ .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .sum{position:static}
+ nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---- experience layer ---- */
+body{font-size:15px}
+h1{font-size:clamp(34px,4.6vw,60px);font-weight:500}
+h2{font-size:clamp(26px,3vw,40px)}
+h3{font-size:24px}
+.lead{font-size:16px}
+.side{position:fixed;inset:0 auto 0 0;width:212px;z-index:30;display:flex;flex-direction:column;gap:22px;padding:28px 22px;background:color-mix(in srgb,#FBFAF6 86%,transparent);backdrop-filter:blur(10px);border-right:1px solid var(--line)}
+.slogo{font:600 22px "Cormorant Garamond",serif;letter-spacing:.24em;text-decoration:none;color:var(--ink)}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu a{text-decoration:none;color:var(--ink2);font-size:14px;padding:8px 10px;border-radius:8px;min-height:36px;display:flex;align-items:center}
+.menu a:hover{background:var(--sage);color:var(--ink)}
+.menu a.on{color:var(--ink);background:#EEF2EB}
+.menu a.get{margin-top:14px;border:1px solid var(--line);font-size:13px;color:var(--gold)}
+.mbtn{display:none}
+.side .lang{margin-top:auto;width:max-content}
+.float-get{position:fixed;right:18px;bottom:18px;z-index:25;display:none;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;box-shadow:0 8px 24px rgba(47,58,46,.18);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.float-get.on{opacity:1;transform:none}
+main{margin-left:212px}
+@media (max-width:900px){
+ main{margin-left:0}
+ .side{inset:0 0 auto 0;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
+ .side .lang{margin:0 0 0 auto;order:2}
+ .mbtn{display:inline-flex;order:3;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px Jost,sans-serif;color:var(--ink);align-items:center}
+ .menu{display:none;order:4;width:100%;padding:8px 0 4px}
+ .menu.open{display:flex}
+ .float-get{display:inline-flex}
+ html{scroll-padding-top:72px}
+}
+/* hero garden */
+.taman{position:relative;min-height:max(100svh,640px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;overflow:hidden;background:#F7F3EC}
+.sky{position:absolute;inset:0;background:radial-gradient(60% 55% at 62% 42%,#FFFDF7 0%,rgba(255,253,247,0) 70%),radial-gradient(45% 40% at 18% 85%,#F4DDE0 0%,rgba(244,221,224,0) 70%),radial-gradient(50% 45% at 90% 88%,#E1EADC 0%,rgba(225,234,220,0) 70%),radial-gradient(40% 35% at 10% 12%,#EEF2E6 0%,rgba(238,242,230,0) 70%),linear-gradient(180deg,#F8F4EE,#F3EEE6)}
+.rays{position:absolute;left:62%;top:40%;width:1600px;height:1600px;margin:-800px 0 0 -800px;background:repeating-conic-gradient(from 0deg,rgba(255,250,235,.55) 0deg 4deg,rgba(255,250,235,0) 4deg 16deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);animation:spin 120s linear infinite;opacity:.8}
+.bk{position:absolute;border-radius:50%;filter:blur(2px);background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);animation:float 14s ease-in-out infinite}
+.b1{width:120px;height:120px;left:12%;top:20%}.b2{width:70px;height:70px;left:44%;top:70%;animation-delay:-4s}.b3{width:160px;height:160px;left:78%;top:12%;animation-delay:-8s}.b4{width:90px;height:90px;left:86%;top:66%;animation-delay:-2s}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tcopy{position:relative;z-index:2;padding:48px max(5vw,20px);display:grid;gap:18px;max-width:560px;opacity:0;animation:rise 1.4s 3.4s forwards}
+.kick{font-size:13px;color:var(--gold);letter-spacing:.02em}
+.cue{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);text-decoration:none;font-size:14px;min-height:44px}
+.cue svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;animation:bob 2.4s ease-in-out infinite}
+.stage{position:relative;z-index:1;height:min(92svh,760px);display:flex;align-items:center;justify-content:center}
+#bouquet{width:min(100%,640px);height:auto;overflow:visible;filter:drop-shadow(0 18px 28px rgba(120,100,70,.14))}
+.fl-g{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0) rotate(-70deg);opacity:0;animation:bloom 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+.solo{animation:solo 3.2s cubic-bezier(.2,.8,.2,1) .2s forwards}
+.grow{opacity:0;animation:fade 1.2s forwards}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out 4s infinite}
+@keyframes bloom{0%{transform:scale(0) rotate(-70deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes solo{0%{transform:scale(0) rotate(-90deg);opacity:0}35%{transform:scale(1.9) rotate(0);opacity:1}62%{transform:scale(1.9) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes fade{to{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-22px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-width:760px){.taman{grid-template-columns:minmax(0,1fr);padding-top:64px}.stage{order:1;height:auto;padding:8px 16px 0}.tcopy{order:2;padding-top:0;animation-delay:2.6s}}
+/* bottle */
+.botol{background:linear-gradient(180deg,#F3EEE6,var(--bot,#EEF2EB));transition:background .8s;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.bcopy{display:grid;gap:16px}
+.b3d{position:relative;height:min(78svh,640px);min-height:420px}
+#bcv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#bfallback{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.bmode{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#fff;margin:0 0 14px}
+.bmode button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 16px;font:400 13.5px Jost,sans-serif;color:var(--ink2);cursor:pointer}
+.bmode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bprog{height:2px;background:var(--line);margin-top:10px;max-width:260px;overflow:hidden}.bprog i{display:block;height:100%;width:0;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:400 14px Jost,sans-serif;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.chips button[aria-selected=true]{border-color:var(--ink);color:var(--ink)}
+/* profile */
+.profil{background:#FBFAF6}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.word{font:500 clamp(56px,8vw,112px)/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--ink)}
+.word i{color:var(--gold);font-style:normal}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pillars div{background:#fff;border:1px solid var(--line);padding:20px;display:grid;gap:6px}
+.pillars b{font:500 20px "Cormorant Garamond",serif}
+.pillars p{font-size:14px;color:var(--ink2);font-weight:300}
+/* embossed floral ground */
+.emb{position:relative}
+.emb::before{content:"";position:absolute;inset:0;background-image:var(--sprig);background-size:420px 420px;opacity:.55;pointer-events:none}
+.emb>.wrap{position:relative}
+/* bloom on scroll */
+.fl .left svg{width:120px;height:120px}
+.fl .left .fl-g{animation:none}
+.fl.in .left .fl-g{animation:bloom 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.dhead{background:linear-gradient(180deg,#FBFAF6,#F4EEE4);text-align:center}
+.dhead .lead{margin:12px auto 0;max-width:52ch}
+@media (max-width:760px){.btl,.pgrid,.pillars{grid-template-columns:minmax(0,1fr)}.b3d{height:460px;min-height:0}}
+@media (prefers-reduced-motion:reduce){.rays,.bk,.sway,.cue svg{animation:none}.fl-g,.solo,.grow,.tcopy{animation:none!important;opacity:1!important;transform:none!important}}
+.side nav{position:static;background:none;backdrop-filter:none;border:0;z-index:auto}
+.pick{cursor:pointer;outline:none}
+.pick:hover>g,.pick:focus-visible>g{filter:brightness(1.06) drop-shadow(0 0 10px rgba(255,240,220,.9))}
+.hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:13px;color:var(--ink2);background:rgba(255,255,255,.7);padding:6px 14px;border-radius:999px;opacity:0;animation:rise 1s 4.2s forwards;white-space:nowrap}
+.visi{background:#F7F2EA}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:j}
+.journey li{background:#fff;border:1px solid var(--line);padding:24px;display:grid;gap:8px;align-content:start}
+.journey b{font-size:13px;color:var(--gold);font-weight:500}
+.journey p{color:var(--ink2);font-weight:300;font-size:15px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.compare>div{padding:22px;border:1px solid var(--line);background:#FBFAF6}
+.compare .us{background:var(--sage);border-color:#CFD8CA}
+.compare ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--ink2);font-weight:300}
+.fmodal .box.fbox{max-width:880px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start;padding:32px}
+.fart{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#FBF6EE 45%,#F1EADF 100%);display:flex;align-items:center;justify-content:center;overflow:visible}
+.fart svg{width:78%;height:78%}
+.fart .fl-g{animation:bloom 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.burst{position:absolute;left:50%;top:50%;width:12px;height:7px;border-radius:50%;opacity:0;animation:burst 1.8s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(220deg);opacity:0}}
+.ftext{display:grid;gap:12px}
+.ftext h3{font-size:clamp(28px,3vw,38px);font-style:italic}
+.fs{display:grid;gap:4px}
+.fs b{font:500 17px "Cormorant Garamond",serif;color:var(--ink)}
+.fs p{color:var(--ink2);font-weight:300;font-size:15px}
+.fsrc{font-size:12px;color:var(--ink2)}
+.fsrc a{color:var(--gold)}
+.fl .left{cursor:pointer}
+.fl .more{font-size:13px;color:var(--gold);background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:32px;font-family:Jost,sans-serif}
+@media (max-width:760px){.journey,.compare,.fmodal .box.fbox{grid-template-columns:minmax(0,1fr)}.fart{width:60%;margin:0 auto}.fmodal .box.fbox{padding:22px}}
+
+.modal{z-index:60}
+
+.solo2{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:solo2 2.6s cubic-bezier(.2,.8,.2,1) .2s forwards;pointer-events:none}
+@keyframes solo2{0%{transform:scale(0) rotate(-40deg);opacity:0}30%{transform:scale(1) rotate(0);opacity:1}70%{transform:scale(1.04);opacity:1}100%{transform:scale(.5);opacity:0}}
+.fl .left .ph{width:132px;height:132px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #FFFDF8,0 10px 24px rgba(90,70,40,.16)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fl.in .left .ph{animation:bloom 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.fl .left .ph{transform:scale(0);opacity:0}
+.fart{background:none}
+.fart .ph{width:88%;height:88%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #FFFDF8,0 18px 40px rgba(90,70,40,.2)}
+.fph{margin:0 0 4px;border-radius:6px;overflow:hidden;aspect-ratio:16/7}
+.fph img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){.solo2{display:none}.fl .left .ph{transform:none;opacity:1;animation:none}}
+.hint{left:0!important;right:0;margin-inline:auto;width:max-content;max-width:92%}
+@media (max-width:760px){.hint{bottom:0;font-size:12px;white-space:normal;text-align:center}}
+
+.fstudy{margin:4px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--ink2);font-size:15px;font-weight:300}
+
+
+/* infak picker v2 */
+.icat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.icat label{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:1px solid #CFC8B8;border-radius:12px;padding:14px 8px;background:#fff;cursor:pointer;min-height:96px;color:var(--ink)}
+.icat label:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--butter)}
+.icat input{position:absolute;opacity:0;pointer-events:none}
+.icat svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icat b{font-weight:500;font-size:14px}
+.ilist{display:grid;gap:8px;max-height:260px;overflow:auto;padding-right:4px}
+.ilist label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer}
+.ilist label:has(input:checked){border-color:var(--ink);background:#F3F6F1}
+.ilist input{margin-top:3px;accent-color:var(--ink)}
+.ilist b{display:block;font-weight:500;font-size:14px}
+.ilist small{color:var(--ink2);font-size:12.5px}
+.inote{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+.split{margin:10px 0;padding:12px;border-radius:10px;background:var(--butter);border:1px solid #E8DDBE;font-size:14px}
+.split .line{border:0;padding:3px 0}
+.split .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.split .bar i{display:block;background:var(--sage2)}.split .bar i+i{background:var(--gold)}
+@media (max-width:560px){.icat{grid-template-columns:minmax(0,1fr)}.icat label{flex-direction:row;min-height:56px;justify-content:flex-start;text-align:left}}
+
+.pati{background:linear-gradient(180deg,var(--paper),#EEF2EA)}
+.pati .pg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.pati .ph{margin:0;display:grid;gap:12px}
+.pati .ph img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);background:var(--paper)}
+.pati .ph .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pati .kick{font:500 12px Jost,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:0}
+.pati h2{margin:.3em 0 .2em}
+.pati .pr{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.pati .pr b{font:600 40px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .pr span{font:400 14px Jost,sans-serif;color:var(--ink2)}
+.pati .pr2{margin:0 0 4px;font-size:14.5px;color:var(--ink2)}
+.pati .pr2 b{color:var(--ink);font-weight:500}
+.pati .spec{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:0;list-style:none}
+.pati .spec li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:400 13.5px Jost,sans-serif;color:var(--ink)}
+.pati .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.pati .five div{text-align:center;padding:12px 4px;border:1px solid var(--line);background:#fff;font:400 12.5px Jost,sans-serif;color:var(--ink2)}
+.pati .five i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;border:1px solid rgba(0,0,0,.08)}
+.pati .five b{display:block;font:italic 500 19px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.pati .how div{border-top:1px solid var(--gold);padding-top:12px}
+.pati .how b{display:block;font:italic 500 22px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .how p{margin:4px 0 0;font-size:15px;color:var(--ink2);font-weight:300}
+.pati .one{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
+.pati .one figure{margin:0}
+.pati .one img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);display:block}
+.pati .one figcaption{font:italic 500 19px "Cormorant Garamond",serif;color:var(--ink);margin-top:6px}
+.pati .one figcaption span{display:block;font:400 12.5px Jost,sans-serif;font-style:normal;color:var(--ink2)}
+@media (max-width:860px){.pati .one{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pati .one figure{scroll-snap-align:start}}
+.pati .warn{font-size:13px;color:var(--ink2);margin-top:14px}
+.pati .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:6px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
+.opt a{display:grid;gap:4px;border:1px solid var(--line);background:#fff;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.opt a b{font:italic 500 21px "Cormorant Garamond",serif}
+.opt a span{font:400 13.5px Jost,sans-serif;color:var(--ink2)}
+.qtys .save,.save{color:#8A6D3B;font-weight:500}
+.psave{margin:8px 0;padding:10px 12px;border:1px solid #E3D6B8;background:#FBF6EA;font-size:13.5px;color:#6A5A2C}
+.qsep{font:500 12px Jost,sans-serif;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:16px 0 6px}
+@media (max-width:860px){.pati .pg{grid-template-columns:1fr;gap:24px}.pati .how{grid-template-columns:1fr}.pati .five{grid-template-columns:repeat(3,minmax(0,1fr))}.pati .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:6px}
+.opt{grid-template-columns:1fr}}
+
+.pati{background:linear-gradient(180deg,var(--paper),#EEF2EA)}
+.pati .pg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.pati .ph{margin:0;display:grid;gap:12px}
+.pati .ph img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);background:var(--paper)}
+.pati .ph .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pati .kick{font:500 12px Jost,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:0}
+.pati h2{margin:.3em 0 .2em}
+.pati .pr{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.pati .pr b{font:600 40px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .pr span{font:400 14px Jost,sans-serif;color:var(--ink2)}
+.pati .pr2{margin:0 0 4px;font-size:14.5px;color:var(--ink2)}
+.pati .pr2 b{color:var(--ink);font-weight:500}
+.pati .spec{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:0;list-style:none}
+.pati .spec li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:400 13.5px Jost,sans-serif;color:var(--ink)}
+.pati .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.pati .five div{text-align:center;padding:12px 4px;border:1px solid var(--line);background:#fff;font:400 12.5px Jost,sans-serif;color:var(--ink2)}
+.pati .five i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;border:1px solid rgba(0,0,0,.08)}
+.pati .five b{display:block;font:italic 500 19px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.pati .how div{border-top:1px solid var(--gold);padding-top:12px}
+.pati .how b{display:block;font:italic 500 22px "Cormorant Garamond",serif;color:var(--ink)}
+.pati .how p{margin:4px 0 0;font-size:15px;color:var(--ink2);font-weight:300}
+.pati .one{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
+.pati .one figure{margin:0}
+.pati .one img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);display:block}
+.pati .one figcaption{font:italic 500 19px "Cormorant Garamond",serif;color:var(--ink);margin-top:6px}
+.pati .one figcaption span{display:block;font:400 12.5px Jost,sans-serif;font-style:normal;color:var(--ink2)}
+@media (max-width:860px){.pati .one{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pati .one figure{scroll-snap-align:start}}
+.pati .warn{font-size:13px;color:var(--ink2);margin-top:14px}
+.pati .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:6px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
+.opt a{display:grid;gap:4px;border:1px solid var(--line);background:#fff;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.opt a b{font:italic 500 21px "Cormorant Garamond",serif}
+.opt a span{font:400 13.5px Jost,sans-serif;color:var(--ink2)}
+.qtys .save,.save{color:#8A6D3B;font-weight:500}
+.psave{margin:8px 0;padding:10px 12px;border:1px solid #E3D6B8;background:#FBF6EA;font-size:13.5px;color:#6A5A2C}
+.qsep{font:500 12px Jost,sans-serif;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:16px 0 6px}
+@media (max-width:860px){.pati .pg{grid-template-columns:1fr;gap:24px}.pati .how{grid-template-columns:1fr}.pati .five{grid-template-columns:repeat(3,minmax(0,1fr))}.pati .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:6px}
+.opt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<aside class="side" id="side">
+ <a class="slogo" href="#taman" aria-label="BUNGO">BUNGO</a>
+ <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="menu"><span class="bm">Menu</span><span class="en">Menu</span></button>
+ <nav class="menu" id="menu" aria-label="Menu utama">
+  <a href="#taman"><span class="bm">Utama</span><span class="en">Home</span></a>
+  <a href="#botol"><span class="bm">Botol</span><span class="en">The bottle</span></a>
+  <a href="#profil"><span class="bm">Profil</span><span class="en">Our story</span></a>
+  <a href="#ilmu"><span class="bm">Ilmu bau</span><span class="en">Scent science</span></a>
+  <a href="#bunga"><span class="bm">Bunga</span><span class="en">Flowers</span></a>
+  <a href="#sunnah">Sunnah</a>
+  <a href="#ritual">Ritual</a>
+  <a href="#visi"><span class="bm">Visi</span><span class="en">Vision</span></a>
+  <a href="#infak"><span class="bm">Infak 10%</span><span class="en">10% giving</span></a>
+  <a href="#testimoni"><span class="bm">Testimoni</span><span class="en">Reviews</span></a>
+  <a href="#pati"><span class="bm">Pati Wangian</span><span class="en">Concentrate</span></a>
+  <a href="#soalan"><span class="bm">Soalan</span><span class="en">FAQ</span></a>
+  <a class="get" href="#dapatkan"><span class="bm">Dapatkan BUNGO</span><span class="en">Get BUNGO</span></a>
+ </nav>
+ <div class="lang" role="group" aria-label="Bahasa / Language">
+  <button type="button" id="l-bm" aria-pressed="true">BM</button>
+  <button type="button" id="l-en" aria-pressed="false">EN</button>
+ </div>
+</aside>
+<a class="float-get" id="fget" href="#dapatkan"><span class="bm">Dapatkan</span><span class="en">Get it</span></a>
+
+<main>
+
+<header class="taman" id="taman">
+ <div class="sky" aria-hidden="true"><div class="rays"></div><span class="bk b1"></span><span class="bk b2"></span><span class="bk b3"></span><span class="bk b4"></span></div>
+ <canvas id="petals" aria-hidden="true"></canvas>
+ <div class="tcopy">
+  <p class="kick"><span class="bm">Selamat datang ke taman</span><span class="en">Welcome to the garden</span></p>
+  <h1><span class="bm">Wangian bunga,<br>ketenangan jiwa.</span><span class="en">The scent of flowers,<br>a calm soul.</span></h1>
+  <p class="lead"><span class="bm">Sebuah taman ilmu tentang bunga, bau dan rumah yang tenang.</span><span class="en">A garden of knowledge about flowers, scent and a peaceful home.</span></p>
+  <a class="cue" href="#botol"><span class="bm">Teruskan perlahan-lahan</span><span class="en">Wander on</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+ </div>
+ <div class="stage" aria-label="Jambangan lima bunga BUNGO dalam raga"><svg id="bouquet" viewBox="0 0 600 620" aria-label="Jambangan melur, kenanga, cempaka, tanjung dan mawar dalam raga"></svg><p class="hint"><span class="bm">Sentuh bunga untuk mendengar kisahnya</span><span class="en">Touch a flower to hear its story</span></p></div>
+</header>
+
+
+<section class="botol" id="botol"><div class="wrap btl">
+ <div class="bcopy">
+  <div class="bmode" id="bmode" role="group" aria-label="Pilih produk"><button type="button" data-m="reed" aria-pressed="true"><span class="bm">Reed Diffuser 150 ml</span><span class="en">Reed Diffuser 150 ml</span></button><button type="button" data-m="pati" aria-pressed="false"><span class="bm">Pati Wangian 10 ml</span><span class="en">Aroma Concentrate 10 ml</span></button></div>
+  <div id="bc-reed">
+  <h2><span class="bm">Setiap botol, sebuah taman kecil</span><span class="en">Every bottle, a small garden</span></h2>
+  <p class="lead"><span class="bm">Kaca jernih 150 ml, bunga kering di dalam cecair, dan enam batang reed yang menyebarkan wangian perlahan-lahan. Tanpa api, tanpa elektrik.</span><span class="en">Clear 150 ml glass, dried petals in the liquid, and six reeds that release the scent slowly. No flame, no power.</span></p>
+  </div>
+  <div id="bc-pati" hidden>
+  <h2><span class="bm">Beberapa titis, seisi rumah wangi</span><span class="en">A few drops, a fragrant home</span></h2>
+  <p class="lead"><span class="bm">Pati Wangian 10 ml dalam botol kaca ambar gelap, kolar emas dan penitis. Titiskan 3–5 titis ke dalam air diffuser atau humidifier. RM29.90 sebotol, atau set 5 bunga RM129.</span><span class="en">10 ml aroma concentrate in dark amber glass with a gold collar and dropper. Add 3–5 drops to a diffuser or humidifier. RM29.90 a bottle, or RM129 for the set of five.</span></p>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Pilih bunga"></div>
+  <p class="note" id="bnote"></p>
+  <p class="note"><span class="bm">Seret botol untuk memusingkannya. Paparan bertukar antara dua produk setiap 20 saat.</span><span class="en">Drag the bottle to turn it. The view switches between the two products every 20 seconds.</span></p>
+  <div class="bprog" aria-hidden="true"><i id="bprog"></i></div>
+ </div>
+ <div class="b3d" id="b3d"><canvas id="bcv" aria-label="Botol BUNGO 3D yang berputar"></canvas><img id="bfallback" src="img/hero-melur.jpg" alt="Botol BUNGO Melur" hidden></div>
+</div></section>
+
+
+<section class="band profil" id="profil"><div class="wrap">
+ <div class="pgrid">
+  <div class="stack">
+   <div class="word">BUNG<i>O</i></div>
+   <h2><span class="bm">Dari satu perkataan Kelantan</span><span class="en">From one Kelantan word</span></h2>
+   <p class="lead"><span class="bm">Di Kelantan, “bunga” disebut “bungo”. Kami memilih nama itu kerana wangian kami datang daripada bunga yang membesar bersama kita: melur di halaman, kenanga di tepi surau, cempaka di rumah nenek.</span><span class="en">In Kelantan, “bunga”, the Malay word for flower, is spoken “bungo”. We chose it because our scents come from flowers we grew up with: jasmine in the yard, ylang-ylang by the prayer house, champaca at grandmother’s door.</span></p>
+   <p class="lead"><span class="bm">BUNGO diasaskan di Malaysia oleh Haji Mohd Ridhuan Yahya, pengasas Always Selawat, dengan satu niat: menjadikan setiap rumah lebih tenang dan lebih banyak berselawat.</span><span class="en">BUNGO was founded in Malaysia by Haji Mohd Ridhuan Yahya, founder of Always Selawat, with one intention: to make every home calmer and fuller of selawat.</span></p>
+  </div>
+  <div class="pillars">
+   <div><b><span class="bm">Ilmu dahulu</span><span class="en">Knowledge first</span></b><p><span class="bm">Kami kongsi apa yang sains dan Sunnah katakan tentang bau, sebelum kami bercakap tentang produk.</span><span class="en">We share what science and Sunnah say about scent before we talk about products.</span></p></div>
+   <div><b><span class="bm">Suasana</span><span class="en">Atmosphere</span></b><p><span class="bm">Bunga sebenar, warna lembut dan ritual harian untuk rumah yang damai.</span><span class="en">Real flowers, soft colours and daily rituals for a peaceful home.</span></p></div>
+   <div><b><span class="bm">Infak 10%</span><span class="en">10% giving</span></b><p><span class="bm">Sepuluh peratus daripada setiap jualan diinfakkan kepada masjid, maahad tahfiz dan keluarga asnaf.</span><span class="en">Ten percent of every sale goes to mosques, Quran schools and families in need.</span></p></div>
+   <div><b><span class="bm">Dua bahasa</span><span class="en">Two languages</span></b><p><span class="bm">Setiap kotak bercetak Bahasa Malaysia dan English, untuk rumah di Malaysia dan seluruh dunia.</span><span class="en">Every box speaks Bahasa Malaysia and English, for homes in Malaysia and the world.</span></p></div>
+  </div>
+ </div>
+</div></section>
+<section class="band ilmu emb" id="ilmu"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Mengapa bau menyentuh hati</span><span class="en">Why scent reaches the heart</span></h2>
+  <p class="lead"><span class="bm">Antara semua deria, bau mempunyai laluan paling dekat ke pusat emosi dan ingatan dalam otak.</span><span class="en">Of all the senses, smell has the shortest road to the brain’s centres of emotion and memory.</span></p>
+ </div>
+ <div class="two" style="align-items:start">
+  <figure class="path" aria-label="Laluan bau: hidung, bulbus olfaktori, amigdala dan hipokampus">
+   <svg viewBox="0 0 520 300" role="img" aria-label="Rajah laluan bau ke otak">
+    <defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#E3EADF"/><stop offset="1" stop-color="#F6EDEC"/></linearGradient></defs>
+    <path d="M150 70 C 210 10, 380 10, 450 80 C 500 130, 480 210, 420 230 C 360 250, 300 230, 260 240 C 210 252, 170 230, 160 200 C 120 190, 110 120, 150 70Z" fill="url(#br)" stroke="#8FA582" stroke-width="2"/>
+    <path d="M40 210 C 60 190, 80 185, 100 196 L 118 214 C 100 222, 88 236, 70 240 C 55 238, 44 226, 40 210Z" fill="#F4F1EA" stroke="#9E8150" stroke-width="2"/>
+    <circle cx="300" cy="170" r="16" fill="#D79A9F"/><circle cx="350" cy="150" r="16" fill="#CDB65E"/>
+    <rect x="160" y="196" width="70" height="14" rx="7" fill="#8FA582"/>
+    <path d="M100 205 C 130 205, 140 203, 160 203" stroke="#2F3A2E" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <path d="M230 203 C 260 200, 280 185, 290 178" stroke="#2F3A2E" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <path d="M230 200 C 280 180, 320 160, 336 154" stroke="#2F3A2E" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <g font-family="Jost,sans-serif" font-size="14" fill="#2F3A2E">
+     <text x="34" y="268"><tspan class="bm">Hidung</tspan><tspan class="en">Nose</tspan></text>
+     <text x="150" y="234"><tspan class="bm">Bulbus olfaktori</tspan><tspan class="en">Olfactory bulb</tspan></text>
+     <text x="250" y="130"><tspan class="bm">Amigdala</tspan><tspan class="en">Amygdala</tspan></text>
+     <text x="370" y="128"><tspan class="bm">Hipokampus</tspan><tspan class="en">Hippocampus</tspan></text>
+     <text x="282" y="208" font-size="12" fill="#56634F"><tspan class="bm">emosi</tspan><tspan class="en">emotion</tspan></text>
+     <text x="336" y="184" font-size="12" fill="#56634F"><tspan class="bm">ingatan</tspan><tspan class="en">memory</tspan></text>
+    </g>
+   </svg>
+  </figure>
+  <div class="stack">
+   <div class="fact"><b>1</b><p><span class="bm">Isyarat bau bergerak dari bulbus olfaktori terus ke amigdala, iaitu pusat emosi, tanpa singgah di talamus seperti deria lain.</span><span class="en">Scent signals travel from the olfactory bulb straight to the amygdala, the emotion centre, without the thalamic stop other senses make.</span><a class="cite" href="#s1">[1]</a></p></div>
+   <div class="fact"><b>2</b><p><span class="bm">Kerana itu satu bau boleh membangkitkan kenangan dan perasaan dengan serta-merta, seperti bau rumah nenek atau bunga di hari perkahwinan.</span><span class="en">That is why one scent can instantly bring back a memory and a feeling, like grandmother’s house or a wedding day.</span><a class="cite" href="#s1">[1]</a></p></div>
+   <div class="fact"><b>3</b><p><span class="bm">Kajian tidur mendapati bau yang menyenangkan semasa tidur boleh mendalamkan gelombang tidur perlahan, tetapi kesannya paling baik apabila seseorang memang suka bau tersebut.</span><span class="en">Sleep studies found pleasant scents can deepen slow-wave sleep, and that the effect is strongest when the person genuinely likes the scent.</span><a class="cite" href="#s2">[2]</a><a class="cite" href="#s3">[3]</a></p></div>
+  </div>
+ </div>
+</div></section>
+<section class="band" id="bunga" style="background:var(--paper)"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Ilmu di sebalik setiap bunga</span><span class="en">The science behind each flower</span></h2>
+  <p class="lead"><span class="bm">Kisah, suasana dan apa yang kajian saintifik telah temui. Setiap bunga diberi tahap bukti supaya anda tahu sejauh mana ia telah dikaji.</span><span class="en">The story, the mood, and what science has found. Each flower carries an evidence level, so you know how far it has been studied.</span></p>
+ </div>
+ <div class="flist" id="flist"></div>
+ <p class="note" style="margin-top:22px"><span class="bm">Kajian di atas menggunakan minyak bunga dalam keadaan terkawal. BUNGO ialah pewangi rumah untuk suasana, bukan ubat, dan tidak bertujuan merawat sebarang penyakit.</span><span class="en">These studies used flower oils under controlled conditions. BUNGO is a home fragrance for atmosphere, not a medicine, and is not intended to treat any condition.</span></p>
+</div></section>
+<section class="band sunnah emb" id="sunnah"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Wangian dalam al-Quran dan Sunnah</span><span class="en">Fragrance in the Quran and Sunnah</span></h2>
+  <p class="lead"><span class="bm">Bau yang harum bukan sekadar kemewahan. Ia nikmat yang disebut dalam al-Quran dan amalan yang dicintai Rasulullah ﷺ.</span><span class="en">A beautiful scent is more than luxury. It is a blessing named in the Quran and a practice the Prophet ﷺ loved.</span></p>
+ </div>
+ <div class="ayat" id="ayat"></div>
+</div></section>
+<section class="band emb" id="ritual"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Ritual wangian sehari di rumah</span><span class="en">A day of scent at home</span></h2>
+  <p class="lead"><span class="bm">Suasana yang baik dibina sedikit demi sedikit. Ini cadangan kami untuk menyusun wangian mengikut waktu dan ruang.</span><span class="en">A good atmosphere is built little by little. Here is how we suggest arranging scent by time and room.</span></p>
+ </div>
+ <ol class="day" id="day"></ol>
+</div></section>
+
+<section class="band visi emb" id="visi"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Mengapa kami membotolkan bunga</span><span class="en">Why we bottle flowers</span></h2>
+  <p class="lead"><span class="bm">Bau bunga yang membesar bersama kita kini semakin sukar ditemui. Visi kami: membawanya semula ke setiap rumah.</span><span class="en">The flower scents we grew up with are getting harder to find. Our vision: to bring them back into every home.</span></p>
+ </div>
+ <ol class="journey">
+  <li><b><span class="bm">Dahulu</span><span class="en">Then</span></b><h3><span class="bm">Di halaman kampung</span><span class="en">In the village yard</span></h3><p><span class="bm">Melur dan tanjung mekar menjelang senja dan harum sepanjang malam. Pagi-pagi, bunga yang gugur dikutip untuk dironce dan diletak di rumah.</span><span class="en">Jasmine and tanjung open towards dusk and scent the whole night. At dawn, fallen blossoms were gathered, strung and brought indoors.</span></p></li>
+  <li><b><span class="bm">Kini</span><span class="en">Now</span></b><h3><span class="bm">Sukar ditemui</span><span class="en">Hard to find</span></h3><p><span class="bm">Di bandar, pokoknya jarang ada dan bunga segar cepat layu. Melur hanya mekar dari senja hingga pagi, dan mawar Taif hanya berbunga 45 hingga 60 hari setahun.</span><span class="en">In the city the trees are rare and fresh flowers fade fast. Jasmine blooms only from dusk to morning, and the Taif rose flowers for just 45 to 60 days a year.</span><a class="cite" href="#s13">[13]</a><a class="cite" href="#s14">[14]</a></p></li>
+  <li><b>BUNGO</b><h3><span class="bm">Bau yang disimpan</span><span class="en">A scent, kept</span></h3><p><span class="bm">Kami ambil bau bunga sebenar dan menyimpannya dalam botol. Minyak bunga tahan jauh lebih lama daripada bunga segar dan baunya lebih pekat, jadi taman itu boleh tinggal di rumah anda sepanjang tahun.</span><span class="en">We capture the scent of real flowers and keep it in a bottle. Flower oil lasts far longer than fresh blossoms and smells more concentrated, so the garden can stay in your home all year.</span></p></li>
+ </ol>
+ <div class="compare">
+  <div><p class="sec"><span class="bm">Bunga segar</span><span class="en">Fresh flowers</span></p><ul><li><span class="bm">Harum beberapa jam hingga sehari</span><span class="en">Fragrant for hours to a day</span></li><li><span class="bm">Ikut musim dan tempat</span><span class="en">Depends on season and place</span></li><li><span class="bm">Sukar didapati di bandar</span><span class="en">Hard to find in cities</span></li></ul></div>
+  <div class="us"><p class="sec">BUNGO</p><ul><li><span class="bm">Harum berminggu-minggu di rumah</span><span class="en">Fragrant for weeks at home</span></li><li><span class="bm">Ada sepanjang tahun</span><span class="en">Available all year</span></li><li><span class="bm">Dihantar ke pintu rumah</span><span class="en">Delivered to your door</span></li></ul></div>
+ </div>
+ <p class="note" style="margin-top:14px"><span class="bm">Satu titis minyak mawar memerlukan beribu-ribu kuntum: di Taif, 10,000 hingga 20,000 kuntum disuling untuk satu tola (kira-kira 12 g) minyak mawar.</span><span class="en">One drop of rose oil takes thousands of blooms: in Taif, 10,000 to 20,000 roses are distilled for a single tola (about 12 g) of rose attar.</span><a class="cite" href="#s15">[15]</a></p>
+</div></section>
+<section class="band infak" id="infak"><div class="wrap two">
+ <div class="pct">10%</div>
+ <div class="stack">
+  <h2><span class="bm">Setiap botol turut berinfak</span><span class="en">Every bottle gives back</span></h2>
+  <p class="lead"><span class="bm">10% daripada setiap jualan BUNGO diinfakkan. Apabila anda mewangikan rumah sendiri, anda juga membantu orang lain.</span><span class="en">10% of every BUNGO sale is given to charity. When you scent your own home, you help someone else’s too.</span></p>
+  <div class="chan">
+   <div><b><span class="bm">Masjid & surau</span><span class="en">Mosques</span></b><span class="bm">Ruang ibadah yang bersih dan wangi</span><span class="en">Clean, fragrant places of prayer</span></div>
+   <div><b><span class="bm">Maahad tahfiz</span><span class="en">Quran schools</span></b><span class="bm">Untuk pelajar penghafaz al-Quran</span><span class="en">For students memorising the Quran</span></div>
+   <div><b><span class="bm">Keluarga asnaf</span><span class="en">Families in need</span></b><span class="bm">Bantuan terus kepada yang memerlukan</span><span class="en">Direct help where it is needed</span></div>
+  </div>
+ </div>
+</div></section>
+<section class="band" id="testimoni" style="background:var(--sage)"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Kata mereka yang telah mencuba</span><span class="en">From those who have tried it</span></h2>
+  <p class="lead"><span class="bm">Testimoni pelanggan sebenar akan dipaparkan di sini selepas penghantaran pertama.</span><span class="en">Real customer reviews will appear here after the first deliveries.</span></p>
+ </div>
+ <div class="testi">
+  <figure class="tcard"><div class="tph" aria-hidden="true"></div><div class="tsk"></div><div class="tsk s"></div><div class="tsk"></div><figcaption><span class="avatar" aria-hidden="true"></span><span><span class="bm">Gambar & nama pelanggan</span><span class="en">Customer photo & name</span><small><span class="bm">Wangian · Bandar</span><span class="en">Scent · City</span></small></span></figcaption></figure>
+  <figure class="tcard"><div class="tph" aria-hidden="true"></div><div class="tsk"></div><div class="tsk s"></div><div class="tsk"></div><figcaption><span class="avatar" aria-hidden="true"></span><span><span class="bm">Gambar & nama pelanggan</span><span class="en">Customer photo & name</span><small><span class="bm">Wangian · Bandar</span><span class="en">Scent · City</span></small></span></figcaption></figure>
+  <figure class="tcard"><div class="tph" aria-hidden="true"></div><div class="tsk"></div><div class="tsk s"></div><div class="tsk"></div><figcaption><span class="avatar" aria-hidden="true"></span><span><span class="bm">Gambar & nama pelanggan</span><span class="en">Customer photo & name</span><small><span class="bm">Wangian · Bandar</span><span class="en">Scent · City</span></small></span></figcaption></figure>
+ </div>
+ <p class="note" style="margin-top:16px"><span class="bm">Contoh susun atur: kotak ini akan diisi dengan ulasan dan gambar pelanggan sebenar, dengan izin mereka.</span><span class="en">Layout preview: these cards will hold real customer reviews and photos, shared with their permission.</span></p>
+</div></section>
+<section class="band selawat"><div class="wrap">
+ <p class="ar">اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ</p>
+ <p class="lead"><span class="bm">Setiap hembusan wangian, satu ingatan untuk berselawat.</span><span class="en">Every breath of fragrance, a reminder to send blessings upon the Prophet ﷺ.</span></p>
+ <p class="hash">#AlwaysSelawat</p>
+</div></section>
+<section class="band dhead emb" id="dapatkan"><div class="wrap">
+ <h2><span class="bm">Bawa taman ini pulang</span><span class="en">Bring the garden home</span></h2>
+ <p class="lead"><span class="bm">Setelah mengenal bunga dan ilmunya, inilah koleksi BUNGO dalam dua pilihan. Pelancaran pertama: Melur, Kenanga dan Mawar.</span><span class="en">Now that you know the flowers and their story, here is the BUNGO collection in two forms. First release: Melur, Kenanga and Mawar.</span></p>
+ <div class="opt"><a href="#koleksi"><b><span class="bm">Penyebar Wangian Reed</span><span class="en">Reed Diffuser</span></b><span><span class="bm">150 ml · RM139 sebotol</span><span class="en">150 ml · RM139 a bottle</span></span></a><a href="#pati"><b><span class="bm">Pati Wangian 5 Bunga</span><span class="en">5-Flower Aroma Concentrate</span></b><span><span class="bm">RM29.90 sebotol · set 5 RM129</span><span class="en">RM29.90 a bottle · set of 5 RM129</span></span></a></div>
+</div></section>
+<section class="band" id="koleksi"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Lima bunga, lima suasana</span><span class="en">Five flowers, five moods</span></h2>
+  <p class="lead"><span class="bm">Setiap wangian mempunyai warna kotaknya sendiri. Tiga dilancarkan dahulu.</span><span class="en">Each scent has its own box colour. Three launch first.</span></p>
+ </div>
+ <div class="grid5" id="scents"></div>
+</div></section>
+<section class="band pati" id="pati"><div class="wrap">
+ <div class="pg">
+  <figure class="ph"><img src="img/pati-open.jpg" alt="Set Pati Wangian BUNGO: lima botol 10 ml dalam satu kotak" loading="lazy">
+   <div class="two"><img src="img/pati-line.jpg" alt="Lima botol Pati Wangian BUNGO" loading="lazy"><img src="img/pati-box.jpg" alt="Penutup kotak set Pati Wangian BUNGO" loading="lazy"></div></figure>
+  <div>
+   <p class="kick"><span class="bm">Produk kedua · Pilihan baharu</span><span class="en">Second product · New option</span></p>
+   <h2><span class="bm">Pati Wangian 5 Bunga</span><span class="en">5-Flower Aroma Concentrate</span></h2>
+   <p class="lead"><span class="bm">Lima bunga yang sama, dalam bentuk pati yang lebih pekat, di dalam botol kaca ambar gelap dengan kotak sendiri untuk setiap bunga. Beberapa titis ke dalam air diffuser atau humidifier sudah cukup untuk mewangikan ruang.</span><span class="en">The same five flowers as a richer concentrate, in dark amber glass bottles, each with its own box. A few drops in the water of a diffuser or humidifier are enough to scent a room.</span></p>
+   <div class="pr"><b>RM129</b><span><span class="bm">set 5 botol × 10 ml</span><span class="en">set of 5 × 10 ml</span></span></div>
+   <p class="pr2"><span class="bm">Sebotol <b>RM29.90</b>. Beli set 5 botol, jimat <b>RM20.50 (14%)</b> berbanding RM149.50 jika dibeli satu-satu.</span><span class="en">Single bottle <b>RM29.90</b>. Buy the set of 5 and save <b>RM20.50 (14%)</b> against RM149.50 bought one by one.</span></p>
+   <ul class="spec">
+    <li><span class="bm">Larut dalam air</span><span class="en">Water-soluble</span></li>
+    <li><span class="bm">Tanpa alkohol</span><span class="en">Alcohol-free</span></li>
+    <li><span class="bm">Lebih pekat</span><span class="en">More concentrated</span></li>
+    <li><span class="bm">Botol kaca ambar gelap 10 ml</span><span class="en">10 ml dark amber glass</span></li>
+    <li><span class="bm">Kotak sendiri untuk setiap bunga</span><span class="en">Its own box for each flower</span></li>
+   </ul>
+   <div class="five">
+    <div><i style="background:#F4F1EA"></i><b>Melur</b>Jasmine</div>
+    <div><i style="background:#EFDF94"></i><b>Kenanga</b>Ylang-Ylang</div>
+    <div><i style="background:#F4C99C"></i><b>Cempaka</b>Champaca</div>
+    <div><i style="background:#F6EEDC"></i><b>Tanjung</b>Bullet Wood</div>
+    <div><i style="background:#EFC3C5"></i><b>Mawar</b>Rose</div>
+   </div>
+   <a class="btn" href="#tempah"><span class="bm">Tempah set · RM129</span><span class="en">Order the set · RM129</span></a> <a class="btn ghost" href="#tempah" id="pati-one"><span class="bm">Beli sebotol · RM29.90</span><span class="en">Buy a single · RM29.90</span></a>
+  </div>
+ </div>
+ <div class="one">
+  <figure><img src="img/pati-melur.jpg" alt="Pati Wangian Melur BUNGO 10 ml bersama kotaknya" loading="lazy"><figcaption>Melur<span>Jasmine · 10 ml</span></figcaption></figure>
+  <figure><img src="img/pati-kenanga.jpg" alt="Pati Wangian Kenanga BUNGO 10 ml bersama kotaknya" loading="lazy"><figcaption>Kenanga<span>Ylang-Ylang · 10 ml</span></figcaption></figure>
+  <figure><img src="img/pati-cempaka.jpg" alt="Pati Wangian Cempaka BUNGO 10 ml bersama kotaknya" loading="lazy"><figcaption>Cempaka<span>Champaca · 10 ml</span></figcaption></figure>
+  <figure><img src="img/pati-tanjung.jpg" alt="Pati Wangian Tanjung BUNGO 10 ml bersama kotaknya" loading="lazy"><figcaption>Tanjung<span>Bullet Wood · 10 ml</span></figcaption></figure>
+  <figure><img src="img/pati-mawar.jpg" alt="Pati Wangian Mawar BUNGO 10 ml bersama kotaknya" loading="lazy"><figcaption>Mawar<span>Rose · 10 ml</span></figcaption></figure>
+ </div>
+ <div class="how">
+  <div><b><span class="bm">1. Isi air</span><span class="en">1. Add water</span></b><p><span class="bm">Isi tangki diffuser atau humidifier dengan air bersih.</span><span class="en">Fill the diffuser or humidifier tank with clean water.</span></p></div>
+  <div><b><span class="bm">2. Titiskan 3–5 titis</span><span class="en">2. Add 3–5 drops</span></b><p><span class="bm">Pilih satu bunga. Tambah titis untuk wangian yang lebih kuat.</span><span class="en">Pick a flower. Add more drops for a stronger scent.</span></p></div>
+  <div><b><span class="bm">3. Hidupkan</span><span class="en">3. Switch on</span></b><p><span class="bm">Hidupkan diffuser dan biarkan wangian memenuhi ruang.</span><span class="en">Switch on the diffuser and let the scent fill the room.</span></p></div>
+ </div>
+ <p class="warn"><span class="bm">Untuk diffuser dan humidifier sahaja. Jangan diminum, jangan sapu pada kulit, dan jauhkan daripada kanak-kanak serta haiwan.</span><span class="en">For diffusers and humidifiers only. Do not ingest or apply to skin, and keep away from children and pets.</span></p>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2><span class="bm">Cara guna</span><span class="en">How to use</span></h2>
+ <div class="steps">
+  <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 40h14V22c0-3-2-4-3-6v-6h-8v6c-1 2-3 3-3 6z"/><path d="M17 6h10"/></svg><h3><span class="bm">Buka</span><span class="en">Open</span></h3><p><span class="bm">Tanggalkan penutup botol dan letakkan di atas permukaan rata.</span><span class="en">Remove the cap and set the bottle on a flat surface.</span></p></div>
+  <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M16 42h12V26c0-2-2-3-2-5v-4h-8v4c0 2-2 3-2 5z"/><path d="M20 30 14 4M22 30 22 2M24 30 30 4"/></svg><h3><span class="bm">Masukkan reed</span><span class="en">Add the reeds</span></h3><p><span class="bm">Masukkan 6 batang reed. Wangian mula tersebar dalam beberapa jam.</span><span class="en">Place the 6 reeds. The scent begins to fill the room within hours.</span></p></div>
+  <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M34 14a13 13 0 1 0 3 12"/><path d="M36 6v8h-8"/></svg><h3><span class="bm">Terbalikkan</span><span class="en">Turn</span></h3><p><span class="bm">Terbalikkan batang reed seminggu sekali untuk wangian yang lebih segar.</span><span class="en">Turn the reeds once a week to refresh the scent.</span></p></div>
+ </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap gal">
+ <figure><img src="img/inbox-mawar.jpg" alt="Kotak Mawar dibuka dengan botol di dalam" loading="lazy"><figcaption><span class="bm">Mawar, sedia dihadiahkan</span><span class="en">Mawar, ready to give</span></figcaption></figure>
+ <figure><img src="img/corner-duo.jpg" alt="Kenanga dan Cempaka di sudut rumah" loading="lazy"><figcaption><span class="bm">Kenanga dan Cempaka di ruang tamu</span><span class="en">Kenanga and Cempaka in the living room</span></figcaption></figure>
+</div></section>
+<section class="band order" id="tempah"><div class="wrap">
+ <div class="head">
+  <h2><span class="bm">Pra-tempah dan bayar</span><span class="en">Pre-order and pay</span></h2>
+  <p class="lead"><span class="bm">Pilih wangian atau set Pati Wangian, isi alamat penghantaran dan bayar dengan selamat. Botol anda dihantar sebaik sahaja kelompok pertama siap.</span><span class="en">Choose your scents or the concentrate set, add your delivery address and pay securely. Your bottles ship as soon as the first batch is ready.</span></p>
+ </div>
+ <form class="form" id="f" novalidate>
+  <div class="panel">
+   <p class="sec"><span class="bm">1. Wangian</span><span class="en">1. Scents</span></p>
+   <p class="psave" id="psave" hidden><span class="bm">Anda pilih 5 botol Pati Wangian atau lebih. Set 5 botol hanya RM129, jimat RM20.50.</span><span class="en">You picked 5 or more concentrate bottles. The set of 5 is only RM129, a saving of RM20.50.</span></p>
+<div id="qtys"></div>
+   <p class="sec"><span class="bm">2. Maklumat penghantaran</span><span class="en">2. Delivery details</span></p>
+   <div class="row">
+    <label for="nm"><span class="bm">Nama penuh</span><span class="en">Full name</span><input id="nm" autocomplete="name" required></label>
+    <label for="ph"><span class="bm">No. telefon / WhatsApp</span><span class="en">Phone / WhatsApp</span><input id="ph" type="tel" autocomplete="tel" inputmode="tel" required></label>
+   </div>
+   <label for="em"><span class="bm">E-mel (untuk resit)</span><span class="en">Email (for your receipt)</span><input id="em" type="email" autocomplete="email" required></label>
+   <label for="ad"><span class="bm">Alamat</span><span class="en">Address</span><input id="ad" autocomplete="street-address" required></label>
+   <div class="row">
+    <label for="pc"><span class="bm">Poskod</span><span class="en">Postcode</span><input id="pc" inputmode="numeric" autocomplete="postal-code" required></label>
+    <label for="st"><span class="bm">Negeri</span><span class="en">State</span><select id="st"></select></label>
+   </div>
+   <label class="agree" for="gift"><input id="gift" type="checkbox"><span><span class="bm">Ini hadiah: sertakan kad ucapan dan sembunyikan harga</span><span class="en">This is a gift: add a card and hide the price</span></span></label>
+   <p class="sec"><span class="bm">3. Pilih destinasi infak anda</span><span class="en">3. Choose where your giving goes</span></p>
+   <p class="inote" style="margin:-4px 0 10px"><span class="bm">10% daripada harga produk anda disalurkan terus ke badan yang anda pilih, tanpa sebarang bayaran tambahan.</span><span class="en">10% of your product price goes directly to the body you choose, at no extra cost.</span></p>
+   <div class="icat" role="radiogroup" aria-label="Kategori infak">
+    <label for="ic-tahfiz"><input type="radio" name="icat" id="ic-tahfiz" value="tahfiz" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5C6 5 9 5 12 7c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 7v12.5"/></svg><b><span class="bm">Sekolah tahfiz</span><span class="en">Tahfiz schools</span></b></label>
+    <label for="ic-wakaf"><input type="radio" name="icat" id="ic-wakaf" value="wakaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V11h12v9"/><path d="M12 3c2.5 2 4 3.6 4 5.5A4 4 0 0 1 12 11a4 4 0 0 1-4-2.5C8 6.6 9.5 5 12 3z"/><path d="M10 20v-4h4v4"/></svg><b><span class="bm">Wakaf negeri</span><span class="en">State waqf</span></b></label>
+    <label for="ic-yatim"><input type="radio" name="icat" id="ic-yatim" value="yatim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b><span class="bm">Anak yatim</span><span class="en">Orphans</span></b></label>
+   </div>
+   <div class="ilist" id="ilist" role="radiogroup" aria-label="Badan penerima infak"></div>
+   <p class="inote"><span class="bm">Senarai contoh. Badan sebenar disenaraikan selepas perjanjian ditandatangani dan dikemas kini dari semasa ke semasa. Infak wakaf disalurkan melalui Majlis Agama Islam Negeri, pemegang amanah tunggal wakaf di setiap negeri.</span><span class="en">Sample list. Actual bodies are listed once agreements are signed, and updated over time. Waqf giving goes through each State Islamic Religious Council, the sole trustee of waqf in its state.</span></p>
+   <p class="sec"><span class="bm">4. Cara bayaran</span><span class="en">4. Payment method</span></p>
+   <div class="pay" role="radiogroup" aria-label="Cara bayaran">
+    <label for="pm-fpx"><input type="radio" name="pm" id="pm-fpx" value="FPX" checked><b>FPX</b><small><span class="bm">Perbankan dalam talian</span><span class="en">Online banking</span></small></label>
+    <label for="pm-card"><input type="radio" name="pm" id="pm-card" value="Kad"><b><span class="bm">Kad</span><span class="en">Card</span></b><small><span class="bm">Debit / kredit</span><span class="en">Debit / credit</span></small></label>
+    <label for="pm-wallet"><input type="radio" name="pm" id="pm-wallet" value="E-dompet"><b><span class="bm">E-dompet</span><span class="en">E-wallet</span></b><small>GrabPay</small></label>
+   </div>
+  </div>
+  <aside class="panel sum" aria-live="polite">
+   <h3><span class="bm">Ringkasan pesanan</span><span class="en">Order summary</span></h3>
+   <div id="lines"></div>
+   <div class="line"><span><span class="bm">Penghantaran</span><span class="en">Delivery</span></span><span id="ship">RM0</span></div>
+   <div class="total"><span><span class="bm">Jumlah</span><span class="en">Total</span></span><b id="tot">RM0</b></div>
+   <div class="split" id="split" hidden>
+    <div class="bar" aria-hidden="true"><i style="width:90%"></i><i style="width:10%"></i></div>
+    <div class="line"><span><span class="bm">Harga produk (90%)</span><span class="en">Product (90%)</span></span><span id="sp-prod">RM0</span></div>
+    <div class="line"><span><span class="bm">Infak anda (10%) ke</span><span class="en">Your giving (10%) to</span> <b id="sp-to"></b></span><span id="sp-inf">RM0</span></div>
+   </div>
+   <p class="note"><span class="bm">Anggaran penghantaran: </span><span class="en">Estimated delivery: </span><b id="eta"></b></p>
+   <label class="agree" for="ok"><input id="ok" type="checkbox"><span><span class="bm">Saya faham ini pra-tempahan. Bayaran dipulangkan sepenuhnya jika saya membatalkan sebelum barang dihantar.</span><span class="en">I understand this is a pre-order. I get a full refund if I cancel before my order ships.</span></span></label>
+   <p class="err" id="err"></p>
+   <button class="btn" type="submit" id="paybtn"><span class="bm">Bayar</span><span class="en">Pay</span>&nbsp;<span id="paytot">RM0</span></button>
+   <p class="secure"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><span class="bm">Bayaran diproses dengan selamat oleh gerbang bayaran berlesen. BUNGO tidak menyimpan butiran kad anda.</span><span class="en">Payments are processed securely by a licensed payment gateway. BUNGO never stores your card details.</span></p>
+  </aside>
+ </form>
+</div></section>
+<section class="band" id="soalan"><div class="wrap two" style="align-items:start">
+ <h2><span class="bm">Soalan lazim</span><span class="en">Questions</span></h2>
+ <div>
+  <details><summary><span class="bm">Apa beza Pati Wangian dengan penyebar reed?</span><span class="en">How is the concentrate different from the reed diffuser?</span></summary><p><span class="bm">Penyebar reed (150 ml) mewangikan ruang sendiri melalui batang reed, tanpa elektrik. Pati Wangian ialah set lima botol 10 ml yang lebih pekat dan larut dalam air, untuk dititiskan ke dalam diffuser atau humidifier elektrik. Anda boleh tukar bunga mengikut ruang atau waktu.</span><span class="en">The reed diffuser (150 ml) scents a room on its own through the reeds, with no power. The aroma concentrate is a set of five 10 ml bottles, richer and water-soluble, to be dropped into an electric diffuser or humidifier. You can switch flowers by room or time of day.</span></p></details>
+  <details><summary><span class="bm">Apa yang ada di dalam botol?</span><span class="en">What is in the bottle?</span></summary><p><span class="bm">Minyak bunga yang disuling, cecair asas untuk membawa wangian ke batang reed, dan bunga kering. Senarai bahan penuh dicetak pada setiap kotak.</span><span class="en">Distilled flower oil, a base liquid that carries the scent up the reeds, and dried petals. The full ingredient list is printed on every box.</span></p></details>
+  <details><summary><span class="bm">Berapa lama wangian bertahan?</span><span class="en">How long does it last?</span></summary><p><span class="bm">Bergantung pada saiz bilik, aliran udara dan berapa kerap batang reed diterbalikkan. Lebih sedikit reed bermakna wangian lebih lembut dan tahan lebih lama.</span><span class="en">It depends on room size, airflow and how often you turn the reeds. Fewer reeds give a softer scent that lasts longer.</span></p></details>
+  <details><summary><span class="bm">Bilakah tempahan dihantar?</span><span class="en">When will my order ship?</span></summary><p><span class="bm">Sebaik sahaja kelompok pertama siap. Tarikh anggaran dipaparkan semasa pembayaran dan disahkan melalui e-mel.</span><span class="en">As soon as the first batch is ready. The estimated date is shown at checkout and confirmed by email.</span></p></details>
+  <details><summary><span class="bm">Adakah selamat untuk rumah dengan kanak-kanak?</span><span class="en">Is it safe around children?</span></summary><p><span class="bm">Letakkan di tempat tinggi, jauh daripada kanak-kanak dan haiwan peliharaan. Jangan diminum dan elakkan cecair terkena kulit atau perabot.</span><span class="en">Place it out of reach of children and pets. Do not drink, and keep the liquid off skin and furniture.</span></p></details>
+  <details><summary><span class="bm">Adakah anda menghantar ke luar negara?</span><span class="en">Do you ship internationally?</span></summary><p><span class="bm">Pelancaran pertama untuk Malaysia sahaja. Singapura dan Brunei akan menyusul.</span><span class="en">The first release ships within Malaysia only. Singapore and Brunei will follow.</span></p></details>
+  <details><summary><span class="bm">Bagaimana infak 10% BUNGO berfungsi?</span><span class="en">How does BUNGO's 10% giving work?</span></summary><p><span class="bm">10% daripada harga setiap botol BUNGO diinfakkan, dikira daripada jualan dan bukan daripada keuntungan. Harga yang anda bayar tetap sama: daripada RM139, RM13.90 ialah infak dan RM125.10 ialah harga produk. Kos penghantaran tidak termasuk dalam pengiraan.</span><span class="en">10% of the price of every BUNGO bottle is given to charity, counted from sales, not profit. You pay the same price: of RM139, RM13.90 is giving and RM125.10 is the product. Delivery is not included in the calculation.</span></p></details>
+  <details><summary><span class="bm">Ke mana infak saya disalurkan?</span><span class="en">Where does my giving go?</span></summary><p><span class="bm">Anda sendiri memilih semasa membuat bayaran, daripada tiga kategori: sekolah tahfiz, wakaf negeri dan anak yatim. Senarai badan penerima dikemas kini dari semasa ke semasa selepas perjanjian ditandatangani. Infak wakaf disalurkan melalui Majlis Agama Islam Negeri, iaitu pemegang amanah tunggal wakaf di setiap negeri.</span><span class="en">You choose at checkout, from three categories: tahfiz schools, state waqf and orphans. The list of recipients is updated as agreements are signed. Waqf giving goes through each State Islamic Religious Council, the sole trustee of waqf in its state.</span></p></details>
+  <details><summary><span class="bm">Adakah infak itu terus sampai kepada badan yang saya pilih?</span><span class="en">Does my giving reach the body I chose directly?</span></summary><p><span class="bm">Itulah matlamat kami. Kami sedang menyediakan pembayaran berpecah (split payment) melalui gerbang bayaran berlesen, supaya bahagian infak anda dipindahkan terus ke akaun badan pilihan anda tanpa melalui akaun BUNGO. Sehingga sistem itu siap, BUNGO menyalurkan infak secara berkala dan melaporkan jumlah yang disalurkan kepada setiap badan.</span><span class="en">That is our aim. We are setting up split payment through a licensed payment gateway, so your giving moves straight to the chosen body's account without passing through BUNGO's. Until that is ready, BUNGO passes the giving on regularly and reports how much went to each body.</span></p></details>
+  <details><summary><span class="bm">Bagaimana jika saya membeli di TikTok Shop, Shopee atau Facebook?</span><span class="en">What if I buy on TikTok Shop, Shopee or Facebook?</span></summary><p><span class="bm">10% tetap diinfakkan. Kerana bayaran melalui platform tersebut tidak boleh dipecahkan, BUNGO sendiri menyalurkan bahagian infak itu ke badan-badan dalam senarai kami.</span><span class="en">10% is still given. Because payments on those platforms cannot be split, BUNGO passes that share on to the bodies on our list itself.</span></p></details>
+  <details><summary><span class="bm">Bolehkah saya mendapat resit potongan cukai?</span><span class="en">Can I get a tax-deductible receipt?</span></summary><p><span class="bm">Hanya badan yang mendapat kelulusan LHDN di bawah subseksyen 44(6) Akta Cukai Pendapatan 1967 boleh mengeluarkan resit potongan cukai. Kami akan menandakan badan yang layak dalam senarai apabila maklumat itu disahkan.</span><span class="en">Only bodies approved by LHDN under subsection 44(6) of the Income Tax Act 1967 can issue tax-deductible receipts. We will mark eligible bodies in the list once this is confirmed.</span></p></details>
+  <details id="sumber" open><summary><span class="bm">Sumber rujukan</span><span class="en">References</span></summary><ol class="src" id="srcs"></ol></details>
+ </div>
+</div></section>
+<footer><div class="wrap">
+ <span class="logo" style="font-size:22px">BUNGO</span>
+ <span><span class="bm">Wangian bunga, ketenangan jiwa.</span><span class="en">The scent of flowers, a calm home.</span> · #AlwaysSelawat</span>
+ <span>© 2026 BUNGO · Malaysia</span>
+</div></footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="box">
+  <p class="demo"><span class="bm">Mod demo: gerbang bayaran belum disambung, tiada wang ditolak.</span><span class="en">Demo mode: payment gateway not connected yet, no money is taken.</span></p>
+  <div id="stepPay">
+   <div class="gw"><span class="logo" style="font-size:20px">BUNGO</span><span class="secure"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><span class="bm">Pembayaran selamat</span><span class="en">Secure checkout</span></span></div>
+   <h3 id="mt"><span class="bm">Jumlah perlu dibayar</span><span class="en">Amount due</span></h3>
+   <p class="amt" id="amt">RM0</p>
+   <pre id="sumtxt"></pre>
+   <div id="m-fpx" class="pm-box">
+    <label for="bank"><span class="bm">Pilih bank anda (FPX)</span><span class="en">Choose your bank (FPX)</span><select id="bank"></select></label>
+    <p class="note"><span class="bm">Anda akan dibawa ke laman bank untuk mengesahkan bayaran.</span><span class="en">You will be taken to your bank to approve the payment.</span></p>
+   </div>
+   <div id="m-card" class="pm-box"><p class="note"><span class="bm">Anda akan dibawa ke halaman kad yang selamat milik gerbang bayaran. BUNGO tidak meminta nombor kad di sini.</span><span class="en">You will be taken to the gateway’s secure card page. BUNGO never asks for your card number here.</span></p></div>
+   <div id="m-wallet" class="pm-box"><p class="note"><span class="bm">Anda akan dibawa ke GrabPay untuk mengesahkan bayaran.</span><span class="en">You will be taken to GrabPay to approve the payment.</span></p></div>
+   <p class="err" id="err2"></p>
+   <div class="cta"><button class="btn" type="button" id="dopay"><span class="bm">Teruskan bayaran</span><span class="en">Continue to pay</span></button><button class="btn ghost" type="button" id="close"><span class="bm">Batal</span><span class="en">Cancel</span></button></div>
+  </div>
+  <div id="stepDone" hidden>
+   <div class="tick" aria-hidden="true">✓</div>
+   <h3><span class="bm">Pra-tempahan diterima</span><span class="en">Pre-order received</span></h3>
+   <p class="note"><span class="bm">No. pesanan</span><span class="en">Order no.</span> <b id="ono"></b></p>
+   <p class="note"><span class="bm">Resit dan tarikh penghantaran akan dihantar ke e-mel anda. Terima kasih kerana bersama BUNGO, dan 10% daripada jualan ini akan diinfakkan.</span><span class="en">Your receipt and delivery date will be emailed to you. Thank you for choosing BUNGO; 10% of this sale goes to charity.</span></p>
+   <p class="hash" style="margin:0">#AlwaysSelawat</p>
+   <div class="cta"><button class="btn" type="button" id="copy"><span class="bm">Salin ringkasan</span><span class="en">Copy summary</span></button><button class="btn ghost" type="button" id="close2"><span class="bm">Tutup</span><span class="en">Close</span></button></div>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="dmodal" role="dialog" aria-modal="true" aria-labelledby="dt">
+ <div class="box dbox">
+  <img id="dimg" alt="">
+  <div class="dtext">
+   <p class="note" id="dtag"></p>
+   <h3 id="dt"></h3>
+   <p class="sub" id="dsub"></p>
+   <p class="lead" id="ddesc"></p>
+   <div class="line"><span><span class="bm">Saiz</span><span class="en">Size</span></span><span>150 ml · 5.07 fl oz</span></div>
+   <div class="line"><span><span class="bm">Batang reed</span><span class="en">Reeds</span></span><span>6</span></div>
+   <div class="line"><span><span class="bm">Kotak</span><span class="en">Box</span></span><span><span class="bm">Dwibahasa, kertas linen</span><span class="en">Bilingual, linen paper</span></span></div>
+   <div class="line"><span><span class="bm">Harga</span><span class="en">Price</span></span><span>RM139</span></div>
+   <div class="cta"><button class="btn" type="button" id="dadd"></button><button class="btn ghost" type="button" id="dclose"><span class="bm">Tutup</span><span class="en">Close</span></button></div>
+  </div>
+ </div>
+</div>
+
+
+<div class="modal fmodal" id="fsmodal" role="dialog" aria-modal="true" aria-labelledby="fst">
+ <div class="box fbox">
+  <div class="fart" id="fart"></div>
+  <div class="ftext">
+   <p class="note" id="fslat"></p>
+   <h3 id="fst"></h3>
+   <div id="fsbody"></div>
+   <div class="cta"><button class="btn ghost" type="button" id="fsmore"><span class="bm" id="fsmore-bm">Apa kata kajian</span><span class="en" id="fsmore-en">What studies say</span></button><a class="btn" href="#dapatkan" id="fsget"><span class="bm">Bawa pulang</span><span class="en">Bring it home</span></a><button class="btn ghost" type="button" id="fsclose"><span class="bm">Tutup</span><span class="en">Close</span></button></div>
+  </div>
+ </div>
+</div>
+<script src="js/three.min.js"></script>
+<script>
+{
+// ---- Payment gateway settings (fill in later) ----
+// CHECKOUT_URL: the payment page from your gateway (e.g. a Stripe/ToyyibPay/Billplz payment link).
+// While it is empty, the Pay button shows the order summary and charges nothing.
+const CHECKOUT_URL = "";
+const SHIPPING = {west: 0, east: 0};          // RM per order: Peninsular / Sabah, Sarawak, Labuan
+const ETA = {bm: "akan dimaklumkan melalui e-mel", en: "to be confirmed by email"};
+const PRICE = 139;
+const SCENTS = [
+ {k:"melur", bm:"Melur", en:"Jasmine", lat:"Jasminum sambac", c:"#F4F1EA", live:true, dbm:"Lembut dan bersih. Untuk bilik tidur dan ruang solat.", den:"Soft and clean. For bedrooms and prayer corners."},
+ {k:"kenanga", bm:"Kenanga", en:"Ylang-Ylang", lat:"Cananga odorata", c:"#F6F0DE", live:true, dbm:"Manis dan menenangkan. Untuk ruang keluarga waktu petang.", den:"Sweet and calming. For family rooms at dusk."},
+ {k:"cempaka", bm:"Cempaka", en:"Champaca", lat:"Magnolia champaca", c:"#F7EDE3", live:false, dbm:"Hangat dan mewah. Untuk ruang tamu menyambut tetamu.", den:"Warm and rich. For welcoming guests."},
+ {k:"tanjung", bm:"Tanjung", en:"Bullet Wood", lat:"Mimusops elengi", c:"#F3EEE8", live:false, dbm:"Seperti halaman rumah kampung pada waktu senja.", den:"Like a village garden at dusk."},
+ {k:"mawar", bm:"Mawar", en:"Rose", lat:"Rosa damascena", c:"#F6EDEC", live:true, dbm:"Lembut dan ceria. Untuk bilik tetamu dan bilik pengantin.", den:"Gentle and uplifting. For guest rooms and bridal suites."}
+];
+const STATES = ["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Perak","Perlis","Pulau Pinang","Sabah","Sarawak","Selangor","Terengganu","W.P. Kuala Lumpur","W.P. Labuan","W.P. Putrajaya"];
+const EAST = ["Sabah","Sarawak","W.P. Labuan"];
+const BOX = {melur:"img/box-melur.jpg",kenanga:"img/box-kenanga.jpg",cempaka:"img/box-cempaka.jpg",tanjung:"img/box-tanjung.jpg",mawar:"img/box-mawar.jpg"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let lang = "bm";
+try { lang = localStorage.getItem("bungo-lang") || "bm"; } catch (e) {}
+const qty = {melur:0, kenanga:0, mawar:0, pati:0, p_melur:0, p_kenanga:0, p_cempaka:0, p_tanjung:0, p_mawar:0};
+const PATI1 = 29.90, PATISET = 129, SAVE = PATI1 * 5 - PATISET, SAVEP = Math.round(SAVE / (PATI1 * 5) * 100);
+const M = x => "RM" + (Math.round(x * 100) % 100 ? x.toFixed(2) : Math.round(x));
+const PATI = {k:"pati", bm:"Set Pati Wangian 5 Bunga", en:"5-Flower Aroma Concentrate Set", c:"#E3EADF", p:PATISET, sub:"5 × 10 ml", save:true};
+const P1 = [["melur","Melur","Jasmine","#F4F1EA"],["kenanga","Kenanga","Ylang-Ylang","#EFDF94"],["cempaka","Cempaka","Champaca","#F4C99C"],["tanjung","Tanjung","Bullet Wood","#F6EEDC"],["mawar","Mawar","Rose","#EFC3C5"]].map(([k, bm, en, c]) => ({k:"p_" + k, bm:"Pati " + bm, en, c, p:PATI1, sub:en + " · 10 ml"}));
+const ITEMS = () => [...SCENTS.filter(s => s.live).map(s => ({...s, p:PRICE, sub:s.en + " · 150 ml"})), PATI, ...P1];
+
+$("#scents").innerHTML = SCENTS.map(s => `
+ <article class="scent">
+  <figure data-open="${s.k}" tabindex="0" role="button" aria-label="Butiran ${s.bm}"><img src="${BOX[s.k]}" alt="Kotak ${s.bm}" loading="lazy">
+   <span class="tag ${s.live ? "" : "soon"}"><span class="bm">${s.live ? "Pelancaran pertama" : "Akan datang"}</span><span class="en">${s.live ? "First release" : "Coming soon"}</span></span></figure>
+  <h3 data-open="${s.k}" style="cursor:pointer"><span class="dot" style="background:${s.c}"></span>${s.bm}</h3>
+  <p class="sub">${s.en} · <i>${s.lat}</i></p>
+  <p><span class="bm">${s.dbm}</span><span class="en">${s.den}</span></p>
+ </article>`).join("");
+
+$("#qtys").innerHTML = ITEMS().map(s => (s.k === "pati" ? `<p class="qsep"><span class="bm">Pati Wangian · set 5 botol</span><span class="en">Aroma concentrate · set of 5</span></p>` : s.k === "p_melur" ? `<p class="qsep"><span class="bm">Pati Wangian · sebotol</span><span class="en">Aroma concentrate · single</span></p>` : "") + `
+ <div class="qty">
+  <span class="dot" style="background:${s.c};width:22px;height:22px"></span>
+  <span class="n">${s.bm}<small>${s.sub} · ${M(s.p)}${s.save ? ` · <b class="save"><span class="bm">Jimat ${M(SAVE)} (${SAVEP}%)</span><span class="en">Save ${M(SAVE)} (${SAVEP}%)</span></b>` : ""}</small></span>
+  <span class="step-ctl"><button type="button" data-k="${s.k}" data-d="-1" aria-label="Kurang ${s.bm}">−</button><output id="q-${s.k}">0</output><button type="button" data-k="${s.k}" data-d="1" aria-label="Tambah ${s.bm}">+</button></span>
+ </div>`).join("");
+
+$("#st").innerHTML = STATES.map(s => `<option>${esc(s)}</option>`).join("");
+$("#st").value = "Selangor";
+
+
+const INFAK = {
+ tahfiz: [["Maahad Tahfiz A", "Kota Bharu, Kelantan"], ["Maahad Tahfiz B", "Kuala Terengganu, Terengganu"], ["Maahad Tahfiz C", "Shah Alam, Selangor"], ["Maahad Tahfiz D", "Alor Setar, Kedah"]],
+ wakaf: [["Majlis Agama Islam dan Adat Istiadat Melayu Kelantan (MAIK)", "Kelantan"], ["Perbadanan Wakaf Selangor", "Selangor"], ["Majlis Agama Islam Negeri Johor (MAINJ)", "Johor"], ["Majlis Agama Islam Wilayah Persekutuan (MAIWP)", "Wilayah Persekutuan"], ["Majlis Agama Islam dan Adat Melayu Terengganu (MAIDAM)", "Terengganu"], ["Majlis Ugama Islam dan Adat Resam Melayu Pahang (MUIP)", "Pahang"], ["Majlis Agama Islam dan Adat Melayu Perak (MAIPk)", "Perak"]],
+ yatim: [["Rumah Anak Yatim A", "Kelantan"], ["Rumah Anak Yatim B", "Selangor"], ["Rumah Anak Yatim C", "Johor"]]
+};
+let infTo = "";
+function renderInfak() {
+ const c = document.querySelector("input[name=icat]:checked").value;
+ $("#ilist").innerHTML = INFAK[c].map((r, i) => `<label for="ib-${i}"><input type="radio" name="ibody" id="ib-${i}" value="${esc(r[0])}"${i ? "" : " checked"}><span><b>${esc(r[0])}</b><small>${esc(r[1])}</small></span></label>`).join("");
+ infTo = INFAK[c][0][0]; render();
+}
+document.querySelectorAll("input[name=icat]").forEach(r => r.addEventListener("change", renderInfak));
+$("#ilist").addEventListener("change", e => { if (e.target.name === "ibody") { infTo = e.target.value; render(); } });
+function ship() { const n = Object.values(qty).reduce((a, b) => a + b, 0); return n ? (EAST.includes($("#st").value) ? SHIPPING.east : SHIPPING.west) : 0; }
+function render() {
+ let sub = 0, rows = "";
+ for (const s of ITEMS()) {
+  const n = qty[s.k]; $("#q-" + s.k).textContent = n;
+  if (n) { sub += n * s.p; rows += `<div class="line"><span>${s.bm} × ${n}</span><span>${M(n * s.p)}</span></div>`; }
+ }
+ const sh = ship(), total = sub + sh;
+ const singles = P1.reduce((a, s) => a + qty[s.k], 0);
+ $("#psave").hidden = singles < 5;
+ $("#lines").innerHTML = rows || `<p class="note"><span class="bm">Belum ada wangian dipilih.</span><span class="en">No scent chosen yet.</span></p>`;
+ $("#ship").textContent = sub ? (sh ? "RM" + sh : (lang === "bm" ? "Percuma" : "Free")) : "–";
+ $("#tot").textContent = M(total); $("#paytot").textContent = M(total);
+ $("#eta").textContent = ETA[lang];
+ const inf = Math.round(sub * 10) / 100;
+ $("#split").hidden = !sub; $("#sp-prod").textContent = "RM" + (sub - inf).toFixed(2); $("#sp-inf").textContent = "RM" + inf.toFixed(2); $("#sp-to").textContent = infTo;
+}
+function setLang(l) {
+ lang = l; document.documentElement.dataset.l = l; document.documentElement.lang = l === "bm" ? "ms" : "en";
+ $("#l-bm").setAttribute("aria-pressed", l === "bm"); $("#l-en").setAttribute("aria-pressed", l === "en");
+ try { localStorage.setItem("bungo-lang", l); } catch (e) {}
+ render();
+}
+$("#l-bm").addEventListener("click", () => setLang("bm"));
+$("#l-en").addEventListener("click", () => setLang("en"));
+$("#qtys").addEventListener("click", e => {
+ const b = e.target.closest("button[data-k]"); if (!b) return;
+ const k = b.dataset.k; qty[k] = Math.max(0, Math.min(20, qty[k] + Number(b.dataset.d))); render();
+});
+$("#st").addEventListener("change", render);
+document.querySelector("#pati .btn:not(.ghost)").addEventListener("click", () => { if (!qty.pati) { qty.pati = 1; render(); } });
+let orderText = "";
+$("#f").addEventListener("submit", e => {
+ e.preventDefault();
+ const T = (bm, en) => lang === "bm" ? bm : en, v = id => $(id).value.trim();
+ const items = ITEMS().filter(s => qty[s.k]);
+ $("#err").textContent = "";
+ if (!items.length) { $("#err").textContent = T("Pilih sekurang-kurangnya satu wangian.", "Choose at least one scent."); return; }
+ if (!v("#nm") || v("#ph").replace(/\D/g, "").length < 9 || !/^\S+@\S+\.\S+$/.test(v("#em")) || !v("#ad") || !/^\d{5}$/.test(v("#pc"))) {
+  $("#err").textContent = T("Lengkapkan nama, telefon, e-mel, alamat dan poskod 5 digit.", "Complete your name, phone, email, address and 5-digit postcode."); return; }
+ if (!$("#ok").checked) { $("#err").textContent = T("Sila tandakan persetujuan pra-tempahan.", "Please tick the pre-order agreement."); return; }
+ const sub = items.reduce((a, s) => a + qty[s.k] * s.p, 0), sh = ship();
+ const pm = document.querySelector("input[name=pm]:checked").value;
+ orderText = [T("Pesanan BUNGO", "BUNGO order"), ...items.map(s => `${s.bm} (${s.en}) x ${qty[s.k]} = ${M(qty[s.k] * s.p)}`),
+  `${T("Penghantaran", "Delivery")}: RM${sh}`, `${T("Jumlah", "Total")}: ${M(sub + sh)}`, `${T("Infak 10%", "Giving 10%")}: RM${(sub / 10).toFixed(2)} → ${infTo}`, `${T("Bayaran", "Payment")}: ${pm}`, "",
+  v("#nm"), v("#ph"), v("#em"), `${v("#ad")}, ${v("#pc")} ${$("#st").value}`,
+  $("#gift").checked ? T("Hadiah: kad ucapan, sembunyikan harga", "Gift: card, hide price") : ""].filter((x, i, a) => x || a[i - 1]).join("\n");
+ if (CHECKOUT_URL) { const a = document.createElement("a"); a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); return; }
+ $("#sumtxt").textContent = orderText; $("#amt").textContent = M(sub + sh);
+ for (const [id, v2] of [["#m-fpx", "FPX"], ["#m-card", "Kad"], ["#m-wallet", "E-dompet"]]) $(id).hidden = pm !== v2;
+ $("#stepPay").hidden = false; $("#stepDone").hidden = true; $("#err2").textContent = "";
+ $("#modal").classList.add("on"); $("#dopay").focus();
+});
+const BANKS = ["Affin Bank","Agrobank","Alliance Bank","AmBank","Bank Islam","Bank Muamalat","Bank Rakyat","BSN","CIMB Bank","Hong Leong Bank","HSBC Bank","Kuwait Finance House","Maybank","OCBC Bank","Public Bank","RHB Bank","Standard Chartered","UOB Bank"];
+$("#bank").innerHTML = `<option value="">—</option>` + BANKS.map(b => `<option>${esc(b)}</option>`).join("");
+$("#dopay").addEventListener("click", () => {
+ const T = (bm, en) => lang === "bm" ? bm : en;
+ if (!$("#m-fpx").hidden && !$("#bank").value) { $("#err2").textContent = T("Pilih bank anda.", "Choose your bank."); return; }
+ const no = "BG-" + Date.now().toString(36).toUpperCase().slice(-6);
+ $("#ono").textContent = no; orderText = T("No. pesanan", "Order no.") + ": " + no + "\n" + orderText;
+ $("#stepPay").hidden = true; $("#stepDone").hidden = false; $("#close2").focus();
+});
+$("#close").addEventListener("click", () => $("#modal").classList.remove("on"));
+$("#close2").addEventListener("click", () => $("#modal").classList.remove("on"));
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("on"); });
+$("#copy").addEventListener("click", async () => {
+ try { await navigator.clipboard.writeText(orderText); $("#copy").textContent = lang === "bm" ? "Disalin" : "Copied"; } catch (e) {}
+});
+
+const SRC = [
+ ["s1","Kadohisa M. (2013). Effects of odor on emotion, with implications. Frontiers in Systems Neuroscience.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3794443/"],
+ ["s2","Perl O. et al. (2016). Odors enhance slow-wave activity in non-rapid eye movement sleep. Journal of Neurophysiology.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4922455/"],
+ ["s3","Sabiniewicz A. et al. (2022). Odor exposure during sleep, 139 participants. Scientific Reports.","https://www.nature.com/articles/s41598-022-21371-5"],
+ ["s4","Sayowan W. et al. The effects of jasmine oil inhalation on brain wave activities and emotions. Journal of Health Research.","https://he01.tci-thaijo.org/index.php/jhealthres/article/view/85772"],
+ ["s5","Inoue N. et al. (2003). Autonomic nervous responses according to preference for the odor of jasmine tea. Bioscience, Biotechnology, and Biochemistry.","https://www.jstage.jst.go.jp/article/bbb/67/6/67_6_1206/_article"],
+ ["s6","Effects of olfactory stimulation with aroma oils on psychophysiological responses of female adults (2022). Int J Environ Res Public Health.","https://pubmed.ncbi.nlm.nih.gov/35564590/"],
+ ["s7","Hongratanaworakit T., Buchbauer G. (2004). Evaluation of the harmonizing effect of ylang-ylang oil on humans after inhalation. Planta Medica.","https://pubmed.ncbi.nlm.nih.gov/15303255/"],
+ ["s8","Moss M. et al. (2008). Modulation of cognitive performance and mood by aromas of peppermint and ylang-ylang. International Journal of Neuroscience.","https://www.scribd.com/document/711108056/PeppermintPrePubVersion-1"],
+ ["s9","Jung D.J. et al. (2013). Effects of ylang-ylang aroma on blood pressure and heart rate in healthy men. Journal of Exercise Rehabilitation.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3836517/"],
+ ["s10","Koomhin P. et al. (2020). Michelia essential oil inhalation increases fast alpha wave activity. Scientia Pharmaceutica.","https://doi.org/10.3390/scipharm88020023"],
+ ["s11","Amir F. et al. (2012). Volatile constituents and bioactivities of Mimusops elengi flowers. Universiti Sains Malaysia; Latin American Journal of Pharmacy.","https://core.ac.uk/download/15775064.pdf"],
+ ["s12","Xu S. et al. (2025). The effects of Rosa damascena aromatherapy on mood and sleep: a systematic review and meta-analysis of 28 RCTs. Frontiers in Public Health.","https://pmc.ncbi.nlm.nih.gov/articles/PMC12623198/"]
+];
+$("#srcs").innerHTML = SRC.map(r => `<li id="${r[0]}">${esc(r[1])} <a href="${r[2]}" target="_blank" rel="noopener"><span class="bm">Baca</span><span class="en">Read</span></a></li>`).join("");
+const cite = (...ids) => ids.map(id => `<a class="cite" href="#s${id}">[${id}]</a>`).join("");
+const EV = {4:["Kuat · meta-analisis","Strong · meta-analysis"],3:["Sederhana · beberapa kajian","Moderate · several studies"],2:["Awal · kajian kecil","Early · small studies"],1:["Belum ada ujian klinikal","No clinical trials yet"]};
+const FL = [
+ {k:"melur", bm:"Melur", en:"Jasmine", lat:"Jasminum sambac", c:"#F4F1EA", ev:3,
+  sbm:"Melur putih ialah bunga kebangsaan Indonesia dan Filipina. Di alam Melayu ia dironce untuk sanggul pengantin dan bunga rampai.", sen:"Arabian jasmine is the national flower of Indonesia and the Philippines. In the Malay world it is strung for bridal hair and wedding potpourri.",
+  mbm:"Lembut, bersih, segar", men:"Soft, clean, fresh",
+  f:[["Kajian EEG ke atas 20 orang dewasa di Thailand: menghidu minyak melur mengubah aktiviti gelombang otak dan meningkatkan rasa sejahtera, aktif dan segar.","An EEG study of 20 adults in Thailand: inhaling jasmine oil changed brainwave activity and raised feelings of well-being, activeness and freshness.",cite(4)],
+     ["Bau melur pada kepekatan rendah meningkatkan aktiviti saraf parasimpatetik, iaitu sistem rehat badan.","At low intensity, jasmine scent increased parasympathetic activity, the body’s rest system.",cite(5)],
+     ["Bau melur yang disebar di bilik tidur sepanjang malam dikaitkan dengan kecekapan tidur yang lebih baik.","Jasmine scent diffused in the bedroom overnight was linked to better sleep efficiency.",cite(2)]]},
+ {k:"kenanga", bm:"Kenanga", en:"Ylang-Ylang", lat:"Cananga odorata", c:"#F6F0DE", ev:3,
+  sbm:"Pokok kenanga berasal dari Asia Tenggara. Bunganya yang kuning kehijauan paling harum menjelang petang, dan di Nusantara ditabur di katil pengantin.", sen:"The ylang-ylang tree is native to Southeast Asia. Its yellow-green flowers are most fragrant towards evening, and in the region were scattered on the bridal bed.",
+  mbm:"Manis, hangat, menenangkan", men:"Sweet, warm, calming",
+  f:[["Ujian terkawal 24 sukarelawan: berbanding plasebo, kenanga menurunkan tekanan darah dan kadar nadi, tetapi peserta berasa lebih fokus. Penyelidik menyebutnya kesan 'harmoni'.","A controlled trial of 24 volunteers: versus placebo, ylang-ylang lowered blood pressure and pulse while participants felt more attentive, an effect the researchers called 'harmonising'.",cite(7)],
+     ["Kajian 144 peserta: aroma kenanga meningkatkan rasa tenang dengan ketara, tetapi menurunkan kewaspadaan, jadi lebih sesuai untuk waktu rehat.","A study of 144 people: ylang-ylang aroma clearly increased calmness but lowered alertness, so it suits time for rest.",cite(8)],
+     ["Pada lelaki dewasa yang sihat, menghidu kenanga menurunkan tekanan darah sistolik, diastolik dan kadar jantung.","In healthy men, inhaling ylang-ylang lowered systolic and diastolic blood pressure and heart rate.",cite(9)]]},
+ {k:"cempaka", bm:"Cempaka", en:"Champaca", lat:"Magnolia champaca", c:"#F7EDE3", ev:2,
+  sbm:"Cempaka kuning dan cempaka putih tumbuh di halaman rumah Melayu. Bunganya dipetik untuk bunga rampai dan diselit pada sanggul.", sen:"Golden and white champaca grow in Malay home gardens. The blossoms are picked for potpourri and tucked into hair.",
+  mbm:"Hangat, mewah, menyambut", men:"Warm, rich, welcoming",
+  f:[["Kajian EEG 20 orang dewasa: menghidu minyak cempaka putih (kacukan cempaka) meningkatkan aktiviti gelombang alfa pantas dalam otak.","An EEG study of 20 adults: inhaling white champaca oil (a champaca hybrid) increased fast alpha wave activity in the brain.",cite(10)],
+     ["Gelombang alfa dikaitkan dengan otak yang tenang dan berehat.","Alpha waves are associated with a calm, resting brain.",cite(6)],
+     ["Kajian khusus ke atas cempaka kuning masih terhad. Kami nyatakan ini dengan jujur.","Studies on golden champaca itself are still limited, and we say so plainly.",""]]},
+ {k:"tanjung", bm:"Tanjung", en:"Bullet Wood", lat:"Mimusops elengi", c:"#F3EEE8", ev:1,
+  sbm:"Bunga tanjung kecil berbentuk bintang dan terkenal kerana kekal harum walaupun sudah kering. Ia wangian halaman kampung pada waktu senja.", sen:"Tanjung flowers are small and star-shaped, famous for staying fragrant even when dried. It is the scent of a village yard at dusk.",
+  mbm:"Lembut, nostalgia, damai", men:"Gentle, nostalgic, peaceful",
+  f:[["Kajian di Universiti Sains Malaysia mendapati sebatian utama wangian bunga tanjung ialah 2-feniletanol, iaitu sebatian yang turut terdapat dalam wangian mawar.","A Universiti Sains Malaysia study found the main aroma compound of tanjung flowers is 2-phenylethanol, a compound also found in rose scent.",cite(11)],
+     ["Belum ada ujian klinikal ke atas manusia. Kami memilih tanjung kerana nilai warisannya.","There are no human clinical trials yet. We chose tanjung for its heritage.",""]]},
+ {k:"mawar", bm:"Mawar", en:"Damask Rose", lat:"Rosa damascena", c:"#F6EDEC", ev:4,
+  sbm:"Di Iran, mawar Damsyik dikenali sebagai 'Gol-e Mohammadi', bunga Muhammad. Ia antara bunga paling lama digunakan dalam pewangi.", sen:"In Iran the Damask rose is known as 'Gol-e Mohammadi', the flower of Muhammad. It is among the oldest flowers used in perfumery.",
+  mbm:"Lembut, ceria, menenangkan", men:"Gentle, uplifting, soothing",
+  f:[["Meta-analisis 28 ujian rawak terkawal (2025): aromaterapi mawar Damsyik mengurangkan simptom kebimbangan dan tekanan, serta menurunkan tekanan arteri purata.","A 2025 meta-analysis of 28 randomised controlled trials: Damask rose aromatherapy reduced anxiety and stress symptoms and lowered mean arterial pressure.",cite(12)],
+     ["Analisis yang sama mendapati kualiti tidur bertambah baik.","The same analysis found sleep quality improved.",cite(12)],
+     ["Kesan ke atas simptom kemurungan adalah minimum.","The effect on depressive symptoms was minimal.",cite(12)]]}
+];
+$("#flist").innerHTML = FL.map(f => `<article class="fl">
+ <div class="left" style="background:${f.c}">
+  <img src="${BOX[f.k]}" alt="" style="width:96px;border:1px solid var(--line)">
+  <h3>${f.bm}</h3><p class="lat">${f.en} · <i>${f.lat}</i></p>
+  <p class="mood"><span class="bm">${f.mbm}</span><span class="en">${f.men}</span></p>
+  <span class="ev"><i>${[1,2,3,4].map(n => `<span class="${n <= f.ev ? "on" : ""}"></span>`).join("")}</i><span class="bm">${EV[f.ev][0]}</span><span class="en">${EV[f.ev][1]}</span></span>
+ </div>
+ <div class="stack" style="gap:14px">
+  <p class="fstory"><span class="bm">${f.sbm}</span><span class="en">${f.sen}</span></p>
+  <p class="sec" style="margin:0"><span class="bm">Apa kata kajian</span><span class="en">What studies found</span></p>
+  <ul>${f.f.map(x => `<li><span class="bm">${x[0]}</span><span class="en">${x[1]}</span>${x[2]}</li>`).join("")}</ul>
+ </div></article>`).join("");
+const AY = [
+ {ar:"وَالْحَبُّ ذُو الْعَصْفِ وَالرَّيْحَانُ", bm:"Dan biji-bijian yang bertangkai, serta tumbuhan yang harum baunya.", en:"And grain with husks, and fragrant plants.", ref:"Surah ar-Rahman, 55:12", u:"https://quran.com/55/12"},
+ {ar:"فَرَوْحٌ وَرَيْحَانٌ وَجَنَّتُ نَعِيمٍ", bm:"Maka baginya ketenangan, wangian dan syurga yang penuh nikmat.", en:"Then for them is rest, fragrance and a Garden of Bliss.", ref:"Surah al-Waqi‘ah, 56:89", u:"https://quran.com/56/89"},
+ {ar:"حُبِّبَ إِلَيَّ مِنَ الدُّنْيَا النِّسَاءُ وَالطِّيبُ وَجُعِلَ قُرَّةُ عَيْنِي فِي الصَّلاَةِ", bm:"Dijadikan aku cinta daripada dunia kamu kepada wanita dan wangian, dan dijadikan penyejuk mataku dalam solat.", en:"Of your world, women and perfume were made dear to me, and the comfort of my eyes was placed in prayer.", ref:"Sunan an-Nasa’i 3939 · sahih", u:"https://sunnah.com/nasai:3939"},
+ {ar:"مَنْ عُرِضَ عَلَيْهِ رَيْحَانٌ فَلاَ يَرُدُّهُ فَإِنَّهُ خَفِيفُ الْمَحْمِلِ طَيِّبُ الرِّيحِ", bm:"Sesiapa yang ditawarkan tumbuhan yang harum, janganlah dia menolaknya, kerana ia ringan dibawa dan harum baunya.", en:"Whoever is offered a fragrant plant should not refuse it, for it is light to carry and sweet in scent.", ref:"Sahih Muslim 2253", u:"https://sunnah.com/muslim:2253"},
+ {ar:"كَانَ لاَ يَرُدُّ الطِّيبَ", bm:"Nabi ﷺ tidak pernah menolak hadiah wangian.", en:"The Prophet ﷺ never refused a gift of perfume.", ref:"Sahih al-Bukhari 2582", u:"https://sunnah.com/bukhari:2582"},
+ {ar:"وَأَنْ يَسْتَنَّ وَأَنْ يَمَسَّ طِيبًا إِنْ وَجَدَ", bm:"Pada hari Jumaat: mandi, bersugi, dan memakai wangian jika ada.", en:"On Friday: to bathe, clean the teeth, and wear perfume if one has it.", ref:"Sahih al-Bukhari 880", u:"https://sunnah.com/bukhari:880"},
+ {ar:"مَثَلُ الْجَلِيسِ الصَّالِحِ وَالسَّوْءِ كَحَامِلِ الْمِسْكِ وَنَافِخِ الْكِيرِ", bm:"Perumpamaan kawan yang baik seperti pembawa kasturi: sama ada dia memberimu, kamu membeli daripadanya, atau kamu mendapat bau harum daripadanya.", en:"A good companion is like one carrying musk: he gives you some, you buy some, or you simply enjoy its fragrance.", ref:"Sahih al-Bukhari 2101 · Sahih Muslim 2628", u:"https://sunnah.com/muslim:2628", wide:true}
+];
+$("#ayat").innerHTML = AY.map(a => `<figure class="ay${a.wide ? " wide" : ""}" style="margin:0"><p class="ar">${a.ar}</p><p class="tr"><span class="bm">${a.bm}</span><span class="en">${a.en}</span></p><p class="ref"><a href="${a.u}" target="_blank" rel="noopener">${a.ref}</a></p></figure>`).join("");
+const DAY = [
+ {t:["Subuh","Dawn"], r:["Ruang solat","Prayer corner"], k:"melur", bm:"Buka tingkap seketika dan kemaskan sejadah. Letakkan Melur di sudut solat, dan mulakan hari dengan selawat.", en:"Open the window for a moment and straighten the prayer mat. Set Melur in the prayer corner and begin the day with selawat."},
+ {t:["Pagi","Morning"], r:["Ruang kerja / belajar","Desk or study"], k:"melur", bm:"Wangian yang bersih dan segar menemani kerja dan ulang kaji tanpa mengganggu tumpuan.", en:"A clean, fresh scent keeps you company at work or study without pulling focus."},
+ {t:["Petang","Afternoon"], r:["Ruang keluarga","Family room"], k:"kenanga", bm:"Masa berehat bersama keluarga. Kenanga yang manis menurunkan rentak hari.", en:"Time to rest with family. Sweet Kenanga slows the pace of the day."},
+ {t:["Senja","Dusk"], r:["Serambi","Veranda"], k:"tanjung", bm:"Duduk santai selepas Asar, ditemani wangian halaman kampung.", en:"Unwind after Asr with the scent of a village yard."},
+ {t:["Tetamu","Guests"], r:["Ruang tamu","Living room"], k:"cempaka", bm:"Sambut tetamu dengan rumah yang harum. Memuliakan tetamu bermula dari pintu.", en:"Welcome guests to a fragrant home. Honouring guests begins at the door."},
+ {t:["Malam","Night"], r:["Bilik tidur","Bedroom"], k:"mawar", bm:"Wangian lembut di bilik tidur, lampu dimalapkan, dan tidur dengan zikir serta selawat.", en:"A gentle scent in the bedroom, lights dimmed, and sleep with dhikr and selawat."},
+ {t:["Jumaat","Friday"], r:["Seluruh rumah","Whole home"], k:"mawar", bm:"Hidupkan semangat sunnah berwangi pada hari Jumaat. Rumah bersih, wangi dan lebih banyak selawat.", en:"Live the Sunnah spirit of fragrance on Friday: a clean, fragrant home and more selawat."}
+];
+const DOT = {melur:"#B9C7B0", kenanga:"#E3CF8A", cempaka:"#E8B98E", tanjung:"#CDBBA5", mawar:"#E2AEB3"};
+$("#day").innerHTML = DAY.map(d => { const s = SCENTS.find(x => x.k === d.k); return `<li style="--c:${DOT[d.k]}"><span class="t"><span class="bm">${d.t[0]}</span><span class="en">${d.t[1]}</span><small><span class="bm">${d.r[0]}</span><span class="en">${d.r[1]}</span></small></span><span class="sc">Bungo ${s.bm}<small style="display:block;font-weight:300;color:var(--ink2)">${s.en}</small></span><p><span class="bm">${d.bm}</span><span class="en">${d.en}</span></p></li>`; }).join("");
+
+const ROOMS = {melur:["Bilik tidur, ruang solat","Bedrooms, prayer corners"],kenanga:["Ruang keluarga","Family rooms"],cempaka:["Ruang tamu","Living rooms"],tanjung:["Serambi, ruang rehat","Verandas, lounges"],mawar:["Bilik tetamu, bilik pengantin","Guest rooms, bridal suites"]};
+let cur = null;
+function openDetail(k) {
+ const s = SCENTS.find(x => x.k === k); if (!s) return; cur = s;
+ const T = (bm, en) => lang === "bm" ? bm : en;
+ $("#dimg").src = BOX[k]; $("#dimg").alt = "Kotak " + s.bm;
+ $("#dtag").textContent = s.live ? T("Pelancaran pertama", "First release") : T("Akan datang", "Coming soon");
+ $("#dt").textContent = "BUNGO " + s.bm; $("#dsub").textContent = s.en + " · " + s.lat;
+ $("#ddesc").textContent = T(s.dbm, s.den);
+ $("#dadd").textContent = s.live ? T("Tambah ke pesanan", "Add to order") : T("Akan datang", "Coming soon");
+ $("#dadd").disabled = !s.live; $("#dadd").style.opacity = s.live ? 1 : .5;
+ $("#dmodal").classList.add("on"); $("#dclose").focus();
+}
+$("#scents").addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) openDetail(t.dataset.open); });
+$("#scents").addEventListener("keydown", e => { const t = e.target.closest("[data-open]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(t.dataset.open); } });
+$("#dclose").addEventListener("click", () => $("#dmodal").classList.remove("on"));
+$("#dmodal").addEventListener("click", e => { if (e.target.id === "dmodal") $("#dmodal").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#dmodal").classList.remove("on"); });
+$("#dadd").addEventListener("click", () => {
+ if (!cur || !cur.live) return; qty[cur.k] = Math.min(20, qty[cur.k] + 1); render();
+ $("#dmodal").classList.remove("on"); $("#tempah").scrollIntoView({behavior: "smooth"});
+});
+// ---------- flowers ----------
+const COL = {
+ melur:{p:"#FFFFFF",e:"#D5D9C6",c:"#E9D9A8",kind:"star",liq:"#E9D79C",bot:"#EEF2EB"},
+ kenanga:{p:"#F1E29A",e:"#C9B05A",c:"#B89A4A",kind:"droop",liq:"#EBCF7E",bot:"#F6F0DE"},
+ cempaka:{p:"#F6CDA2",e:"#DFA06C",c:"#D9A060",kind:"narrow",liq:"#EDB27A",bot:"#F7EDE3"},
+ tanjung:{p:"#F7EFDE",e:"#D2BC98",c:"#C9A36E",kind:"frill",liq:"#D3B98C",bot:"#F3EEE8"},
+ mawar:{p:"#F3C9CD",e:"#D4949B",c:"#D9A0A6",kind:"rose",liq:"#E2A99E",bot:"#F6EDEC"}
+};
+const pp = (l, w) => `M0,0 C${(w).toFixed(1)},${(-l*.25).toFixed(1)} ${(w*.9).toFixed(1)},${(-l*.85).toFixed(1)} 0,${(-l).toFixed(1)} C${(-w*.9).toFixed(1)},${(-l*.85).toFixed(1)} ${(-w).toFixed(1)},${(-l*.25).toFixed(1)} 0,0Z`;
+function petals(k, r) {
+ const c = COL[k], f = `url(#g-${k})`, st = `stroke="${c.e}" stroke-width="1"`; let o = "";
+ const P = (l, w, a, op = .96) => { o += `<path transform="rotate(${a.toFixed(1)})" d="${pp(l, w)}" fill="${f}" fill-opacity="${op}" ${st}/>`; };
+ if (c.kind === "star") { for (let i = 0; i < 8; i++) P(r, r*.42, i*45+22); for (let i = 0; i < 6; i++) P(r*.7, r*.36, i*60); }
+ else if (c.kind === "droop") { for (let i = 0; i < 6; i++) { const a = i*60+10; o += `<path transform="rotate(${a})" d="M0,0 C${r*.28},${-r*.5} ${-r*.3},${-r*1.1} ${r*.1},${-r*1.7} C${-r*.06},${-r*1.1} ${-r*.16},${-r*.5} 0,0Z" fill="${f}" ${st}/>`; } }
+ else if (c.kind === "narrow") { for (let i = 0; i < 12; i++) P(r*1.15, r*.22, i*30); }
+ else if (c.kind === "frill") { for (let i = 0; i < 16; i++) P(r*.95, r*.16, i*22.5); for (let i = 0; i < 8; i++) P(r*.5, r*.18, i*45+11); }
+ else { [[7,1],[6,.78],[5,.56],[4,.36]].forEach(([n, s], ring) => { for (let i = 0; i < n; i++) { const a = i*360/n + ring*21, R = r*s; o += `<path transform="rotate(${a.toFixed(1)})" d="M0,0 C${R*.78},${-R*.2} ${R*.72},${-R}, 0,${-R} C${-R*.72},${-R} ${-R*.78},${-R*.2} 0,0Z" fill="${f}" fill-opacity=".9" ${st}/>`; } }); }
+ if (c.kind !== "rose") o += `<circle r="${(r*.14).toFixed(1)}" fill="${c.c}"/>`;
+ return o;
+}
+const defs = () => `<defs>${Object.entries(COL).map(([k, c]) => `<radialGradient id="g-${k}"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${c.p}"/><stop offset="1" stop-color="${c.e}"/></radialGradient>`).join("")}</defs>`;
+const flowerSVG = (k, size) => `<svg viewBox="-60 -60 120 120" width="${size}" height="${size}" aria-hidden="true">${defs()}<g class="fl-g">${petals(k, 52)}</g></svg>`;
+const leafSVG = (x, y, a, l, d) => `<g class="grow" style="animation-delay:${d}s" transform="translate(${x},${y}) rotate(${a})"><path d="${pp(l, l*.34)}" fill="#A9BB9C" stroke="#7F9672" stroke-opacity=".5"/><path d="M0,0 Q${l*.06},${-l*.5} 0,${-l*.92}" stroke="#7F9672" stroke-opacity=".5" fill="none"/></g>`;
+const PH = {melur:["img/photo-melur.jpg","img/photo-melur-2.jpg"],kenanga:["img/photo-kenanga.jpg","img/photo-kenanga-2.jpg"],cempaka:["img/photo-cempaka.jpg","img/photo-cempaka-2.jpg"],tanjung:["img/photo-tanjung.jpg","img/photo-tanjung-2.jpg"],mawar:["img/photo-mawar.jpg","img/photo-mawar-2.jpg"]};
+const PCR = {"melur": [["Jaka firman purnama", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Melati_Putih_(Jasminum_sambac),_Bandung,_Jawa_Barat.jpg"], ["Dinkun Chen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_in_China_(4).jpg"]], "kenanga": [["Prenn", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cananga_odorata_02.JPG"], ["Steve Fitzgerald", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cananga_odorata_var._fruticosa_SF26087-01.jpg"]], "cempaka": [["Rajasekhar1961", "CC0", "https://commons.wikimedia.org/wiki/File:Magnolia_champaca_in_Hyderabad_15.jpg"], ["Vinayaraj", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Magnolia_champaca_flower.jpg"]], "tanjung": [["David E Mead", "CC0", "https://commons.wikimedia.org/wiki/File:Spanish_cherry_(Mimusops_elengi)_Ereke_Buton_Island_1.jpg"], ["David E Mead", "CC0", "https://commons.wikimedia.org/wiki/File:Spanish_cherry_(Mimusops_elengi)_Ereke_Buton_Island_7.jpg"]], "mawar": [["H. Zell", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rosa_damascena_003.JPG"], ["Photo by David J. Stang", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Rosa_x_damascena_2zz.jpg"]]};
+// real-photo bouquet
+{
+ let ci = 0;
+ const disc = (k, r, src) => { const id = "pc" + (ci++); return `<clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r+7}" fill="#FFFDF8" opacity=".92"/><image href="${src}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><circle r="${r}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`; };
+ const F = [["kenanga",150,425,74,2.9,0],["tanjung",452,430,78,3.1,0],["melur",170,215,78,2.6,0],["cempaka",432,205,82,2.75,0],["mawar",305,325,112,2.45,0],["melur",300,520,50,3.35,1],["mawar",292,128,48,3.25,1]];
+ const fls = F.map(([k, x, y, r, d, n]) => `<g class="pick" data-k="${k}" tabindex="0" role="button" aria-label="${k}" transform="translate(${x},${y})"><g class="fl-g" style="animation-delay:${d}s">${disc(k, r, PH[k][n])}</g></g>`).join("");
+ const solo = `<g transform="translate(300,315)" aria-hidden="true"><g class="fl-g solo2">${disc("melur", 150, PH.melur[0])}</g></g>`;
+ const ring = `<g class="grow" style="animation-delay:2.2s"><ellipse cx="300" cy="600" rx="190" ry="13" fill="rgba(120,100,70,.10)"/></g>`;
+ $("#bouquet").innerHTML = `<g class="sway">${ring}${fls}${solo}</g>`;
+}
+// embossed sprig pattern
+{
+ const sp = (x, y, a, s) => `<g transform="translate(${x},${y}) rotate(${a}) scale(${s})"><path d="M0,0 Q10,-40 0,-90" fill="none"/>${[[-2,-20,-50],[3,-38,45],[-1,-58,-45],[2,-72,40]].map(([lx, ly, la]) => `<path transform="translate(${lx},${ly}) rotate(${la})" d="${pp(22, 8)}"/>`).join("")}<g transform="translate(0,-96)">${[0,72,144,216,288].map(r => `<path transform="rotate(${r})" d="${pp(12, 6)}"/>`).join("")}</g></g>`;
+ const g = sp(70,170,-10,1) + sp(250,120,15,.8) + sp(360,330,-20,.9) + sp(150,380,10,.7);
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420"><g fill="none" stroke="#000" stroke-opacity=".07" stroke-width="2" transform="translate(1.2,1.6)">${g}</g><g fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="1.6">${g}</g></svg>`;
+ document.documentElement.style.setProperty("--sprig", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+// flower cards: bloom on scroll
+document.querySelectorAll(".fl .left img").forEach((im, i) => { const k = FL[i].k; const d = document.createElement("div"); d.className = "fl-g ph"; d.innerHTML = `<img src="${PH[k][0]}" alt="Bunga ${k} sebenar" loading="lazy">`; im.replaceWith(d); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .25});
+document.querySelectorAll(".fl").forEach(el => io.observe(el));
+// falling petals
+{
+ const cv = $("#petals"), ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const cols = ["#F4DCDF","#FFFFFF","#F6E1C6","#F1E6B4","#E3EADF","#F2CED3"];
+ let W = 0, H = 0, P = [], run = true;
+ const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.round(Math.min(60, W/22)); P = Array.from({length: n}, () => mk(true)); };
+ const mk = (any) => ({x: Math.random()*W, y: any ? Math.random()*H : -20, s: 5+Math.random()*9, v: .25+Math.random()*.55, a: Math.random()*6.28, va: (Math.random()-.5)*.02, sw: Math.random()*6.28, c: cols[Math.random()*cols.length|0]});
+ const draw = () => { ctx.clearRect(0, 0, W, H); for (const p of P) { p.y += p.v; p.sw += .012; p.x += Math.sin(p.sw)*.5; p.a += p.va; if (p.y > H+20) Object.assign(p, mk(false)); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .85; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s*.55, 0, 0, 6.283); ctx.fill(); ctx.globalAlpha = .35; ctx.strokeStyle = "#C9B9A0"; ctx.lineWidth = .6; ctx.stroke(); ctx.restore(); } if (run && !reduce) requestAnimationFrame(draw); };
+ const ro = new ResizeObserver(size); ro.observe(cv); size(); draw();
+ const vis = new IntersectionObserver(es => { const was = run; run = es[0].isIntersecting; if (run && !was) draw(); }); vis.observe($("#taman"));
+}
+// menu, scroll spy, floating get button
+{
+ const btn = $("#mbtn"), menu = $("#menu");
+ btn.addEventListener("click", () => { const o = menu.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+ menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+ const links = [...menu.querySelectorAll("a")];
+ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+ links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+ const fg = $("#fget");
+ const upd = () => { const a = $("#ilmu").getBoundingClientRect().top < innerHeight*.5, b = $("#dapatkan").getBoundingClientRect().top < innerHeight; fg.classList.toggle("on", a && !b); };
+ addEventListener("scroll", upd, {passive: true}); upd();
+}
+// 3D bottle
+{
+ const DESC = {melur:["Melur · lembut, bersih, segar","Jasmine · soft, clean, fresh"],kenanga:["Kenanga · manis, hangat, menenangkan","Ylang-Ylang · sweet, warm, calming"],cempaka:["Cempaka · hangat, mewah, menyambut","Champaca · warm, rich, welcoming"],tanjung:["Tanjung · lembut, nostalgia, damai","Bullet Wood · gentle, nostalgic, peaceful"],mawar:["Mawar · lembut, ceria, menenangkan","Damask Rose · gentle, uplifting, soothing"]};
+ const DEC = {melur:"img/decal-melur.png",kenanga:"img/decal-kenanga.png",cempaka:"img/decal-cempaka.png",tanjung:"img/decal-tanjung.png",mawar:"img/decal-mawar.png"};
+ let cur = "melur", api = null;
+ $("#chips").innerHTML = SCENTS.map(s => `<button type="button" role="tab" data-k="${s.k}" aria-selected="${s.k === cur}"><i style="background:${COL[s.k].p === "#FFFFFF" ? "#F4F1EA" : COL[s.k].p}"></i>${s.bm}</button>`).join("");
+ const note = () => { $("#bnote").textContent = DESC[cur][lang === "bm" ? 0 : 1]; };
+ const pick = k => { cur = k; document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k)); $("#botol").style.setProperty("--bot", COL[k].bot); note(); if (api) api(k); };
+ $("#chips").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) pick(b.dataset.k); });
+ $("#l-bm").addEventListener("click", note); $("#l-en").addEventListener("click", note);
+ note(); $("#botol").style.setProperty("--bot", COL[cur].bot);
+ const fallback = () => { $("#bcv").hidden = true; $("#bfallback").hidden = false; };
+ try {
+  if (!window.THREE) throw new Error("no three");
+  const T = THREE, cv = $("#bcv"), box = $("#b3d");
+  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.LinearToneMapping; R.toneMappingExposure = 1;
+  const S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, .1, 100);
+  C.position.set(0, 1.55, 6.4); C.lookAt(0, 1.45, 0);
+  const ec = document.createElement("canvas"); ec.width = 512; ec.height = 256; const g = ec.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#ffffff"); gr.addColorStop(.55, "#EFE9DF"); gr.addColorStop(1, "#BDB3A4"); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  g.fillStyle = "#fff"; g.fillRect(70, 50, 34, 110); g.fillRect(380, 40, 80, 120);
+  const et = new T.CanvasTexture(ec); et.mapping = T.EquirectangularReflectionMapping; et.encoding = T.sRGBEncoding;
+  const pm = new T.PMREMGenerator(R); S.environment = pm.fromEquirectangular(et).texture;
+  S.add(new T.AmbientLight(0xffffff, .45));
+  const d1 = new T.DirectionalLight(0xfff3e4, 1.1); d1.position.set(3, 5, 4); S.add(d1);
+  const d2 = new T.DirectionalLight(0xe9f0ff, .5); d2.position.set(-4, 3, -2); S.add(d2);
+  const G = new T.Group(); S.add(G);
+  const k = .15, V = (r, y) => new T.Vector2(r*k, y*k);
+  const outer = [[0,0],[2.6,0],[2.95,.12],[3.1,.45],[3.12,1],[3.12,8.6],[3.05,9.3],[2.8,10],[2.3,10.6],[1.7,11],[1.4,11.3],[1.35,11.8],[1.35,13],[1.85,13.05],[1.95,13.25],[1.85,13.5],[1.15,13.5]];
+  const inner = [[1.1,13.4],[1.1,11.8],[1.15,11.3],[1.5,10.9],[2.15,10.4],[2.65,9.8],[2.85,9.2],[2.88,8.6],[2.88,1],[2.8,.7],[2.4,.6],[0,.6]];
+  const glass = new T.Mesh(new T.LatheGeometry(outer.concat(inner).map(p => V(...p)), 96), new T.MeshPhysicalMaterial({color: 0xC9D6D1, metalness: 0, roughness: .03, transparent: true, opacity: .16, clearcoat: .6, clearcoatRoughness: .05, envMapIntensity: .9, side: T.DoubleSide, depthWrite: false}));
+  glass.renderOrder = 3; G.add(glass);
+  const liqM = new T.MeshLambertMaterial({color: COL[cur].liq, transparent: true, opacity: .78, depthWrite: false});
+  const liq = new T.Mesh(new T.LatheGeometry([V(0,.62),V(2.84,.62),V(2.84,6.4),V(0,6.4)], 64), liqM); liq.renderOrder = 1; G.add(liq);
+  const TL = new T.TextureLoader(), texC = {};
+  const tex = kk => texC[kk] || (texC[kk] = TL.load(DEC[kk], t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; }));
+  const L = 2.3, decM = new T.MeshStandardMaterial({map: tex(cur), transparent: true, alphaTest: .04, roughness: .45, depthWrite: false});
+  const dec = new T.Mesh(new T.CylinderGeometry(3.16*k, 3.16*k, 6.8*k, 64, 1, true, -L/2, L), decM); dec.position.y = 5*k; dec.renderOrder = 4; G.add(dec);
+  const reedM = new T.MeshStandardMaterial({color: 0x0d0c0b, roughness: .9, envMapIntensity: .15});
+  for (let i = 0; i < 6; i++) { const len = (24+Math.random()*3)*k, m = new T.Mesh(new T.CylinderGeometry(.16*k, .16*k, len, 10), reedM); const az = i*1.047+Math.random()*.4, tl = .07+Math.random()*.12; const dir = new T.Vector3(Math.sin(tl)*Math.cos(az), Math.cos(tl), Math.sin(tl)*Math.sin(az)); m.position.copy(new T.Vector3(0, 1*k, 0).add(dir.clone().multiplyScalar(len/2))); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir); m.renderOrder = 2; G.add(m); }
+  const dried = []; const sph = new T.SphereGeometry(1, 12, 8);
+  for (let i = 0; i < 14; i++) { const m = new T.Mesh(sph, new T.MeshStandardMaterial({color: COL[cur].p, roughness: .7, emissive: COL[cur].p, emissiveIntensity: .25})); const a = Math.random()*6.28, rr = (.6+Math.random()*1.9)*k; m.position.set(Math.cos(a)*rr, (1+Math.random()*4.6)*k, Math.sin(a)*rr); m.scale.set((.3+Math.random()*.3)*k, .05*k, (.15+Math.random()*.15)*k); m.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3); m.renderOrder = 2; G.add(m); dried.push(m); }
+  [["#9C6B48",.5],["#8E9670",.55],["#A0704C",.45],["#7E6A4E",.5]].forEach(([c, r], i) => { const m = new T.Mesh(sph, new T.MeshStandardMaterial({color: c, roughness: .5})); const a = i*1.6; m.position.set(Math.cos(a)*1.4*k, 1.05*k, Math.sin(a)*1.4*k); m.scale.setScalar(r*k); m.renderOrder = 2; G.add(m); });
+  const sc = document.createElement("canvas"); sc.width = sc.height = 256; const sg = sc.getContext("2d"); const rg = sg.createRadialGradient(128, 128, 10, 128, 128, 128); rg.addColorStop(0, "rgba(90,70,40,.32)"); rg.addColorStop(1, "rgba(90,70,40,0)"); sg.fillStyle = rg; sg.fillRect(0, 0, 256, 256);
+  const sh = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), new T.MeshBasicMaterial({map: new T.CanvasTexture(sc), transparent: true, depthWrite: false})); sh.rotation.x = -Math.PI/2; sh.position.y = .002; S.add(sh);
+  const petalTex = col => { const c2 = document.createElement("canvas"); c2.width = c2.height = 128; const p2 = c2.getContext("2d"); const g2 = p2.createRadialGradient(64, 58, 6, 64, 64, 60); g2.addColorStop(0, "#fff"); g2.addColorStop(1, col); p2.fillStyle = g2; p2.beginPath(); p2.ellipse(64, 64, 58, 30, .4, 0, 6.283); p2.fill(); const t = new T.CanvasTexture(c2); t.encoding = T.sRGBEncoding; return t; };
+  const pts = [], pmats = {};
+  const pmat = kk => pmats[kk] || (pmats[kk] = new T.SpriteMaterial({map: petalTex(COL[kk].p === "#FFFFFF" ? "#F4DCDF" : COL[kk].p), transparent: true, depthWrite: false}));
+  for (let i = 0; i < 28; i++) { const s = new T.Sprite(pmat(cur)); const sz = .08+Math.random()*.1; s.scale.set(sz, sz, 1); s.userData = {r: 1.1+Math.random()*1.2, a: Math.random()*6.28, y: .2+Math.random()*2.8, v: .1+Math.random()*.25, ph: Math.random()*6.28}; S.add(s); pts.push(s); }
+  api = kk => { liqM.color.set(COL[kk].liq); decM.map = tex(kk); decM.needsUpdate = true; dried.forEach(m => { m.material.color.set(COL[kk].p); m.material.emissive.set(COL[kk].p); }); pts.forEach(s => s.material = pmat(kk)); };
+  // Pati Wangian 10 ml: amber dropper bottle
+  const P = new T.Group(); S.add(P); P.visible = false;
+  const kp = .27, W2 = (r, y) => new T.Vector2(r*kp, y*kp);
+  const po = [[0,0],[.98,0],[1.12,.05],[1.18,.22],[1.19,4.25],[1.12,4.7],[.88,5.08],[.6,5.25],[.56,5.35],[.56,5.85],[.22,5.85]];
+  const pi = [[.4,5.75],[.4,5.25],[.72,5],[.98,4.62],[1.05,4.25],[1.05,.62],[.9,.5],[0,.5]];
+  const amb = new T.Mesh(new T.LatheGeometry(po.concat(pi).map(q => W2(...q)), 96), new T.MeshPhysicalMaterial({color: 0x1C0A03, metalness: 0, roughness: .1, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: .9}));
+  P.add(amb);
+  const goldM = new T.MeshStandardMaterial({color: 0xA8864E, metalness: 1, roughness: .32, envMapIntensity: 1});
+  const col = new T.Mesh(new T.LatheGeometry([[0,5.6],[.7,5.6],[.74,5.7],[.74,6.75],[.7,6.82],[.62,6.86],[0,6.86]].map(q => W2(...q)), 64), goldM); P.add(col);
+  const bulb = new T.Mesh(new T.LatheGeometry([[0,6.8],[.52,6.8],[.52,7.6],[.48,8.1],[.36,8.42],[.16,8.55],[0,8.57]].map(q => W2(...q)), 48), new T.MeshStandardMaterial({color: 0xD9D0C1, roughness: .6, envMapIntensity: .5})); P.add(bulb);
+  const ptex = {}, ptx = kk => ptex[kk] || (ptex[kk] = TL.load("img/plabel-" + kk + ".jpg", t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; }));
+  const PL = 2.6, plM = new T.MeshStandardMaterial({map: ptx(cur), color: 0xC8C8C8, roughness: .7, envMapIntensity: .35});
+  const plab = new T.Mesh(new T.CylinderGeometry(1.2*kp, 1.2*kp, 3.2*kp, 64, 1, true, -PL/2, PL), plM); plab.position.y = 2.35*kp; P.add(plab);
+  P.position.y = .25;
+  const api0 = api; api = kk => { api0(kk); plM.map = ptx(kk); plM.needsUpdate = true; };
+  // alternate every 20 s; buttons switch at once
+  let mode = "reed", tw = 1, mt = 0; const PERIOD = 20;
+  const setMode = m => { if (m === mode) return; mode = m; tw = 0; mt = 0;
+    document.querySelectorAll("#bmode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+    $("#bc-reed").hidden = m !== "reed"; $("#bc-pati").hidden = m !== "pati";
+    cv.setAttribute("aria-label", m === "reed" ? "Botol BUNGO 3D yang berputar" : "Botol Pati Wangian BUNGO 3D yang berputar"); };
+  $("#bmode").addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (b) setMode(b.dataset.m); });
+  let drag = false, lx = 0, vel = .25, ry = .3;
+  cv.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX-lx; lx = e.clientX; ry += dx*.01; vel = dx*.6; });
+  const up = () => { drag = false; cv.style.cursor = "grab"; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h, false); C.aspect = w/h; C.fov = w/h < .8 ? 40 : 32; C.updateProjectionMatrix(); };
+  const ro2 = new ResizeObserver(size); ro2.observe(box); size();
+  let on = false, last = performance.now();
+  const loop = t => { if (!on) return; const dt = Math.min(.05, (t-last)/1000); last = t; if (!drag) { vel += (.25-vel)*.02; ry += vel*dt; mt += dt; if (mt > PERIOD) setMode(mode === "reed" ? "pati" : "reed"); } G.rotation.y = ry; P.rotation.y = ry;
+    tw = Math.min(1, tw + dt*2.2); const e2 = tw < .5 ? 0 : (tw-.5)*2, out = Math.max(0, 1 - tw*2), sIn = .6 + .4*(1-Math.pow(1-e2, 3));
+    const show = mode === "reed" ? G : P, hide = mode === "reed" ? P : G;
+    hide.visible = out > 0; hide.scale.setScalar(.6 + .4*out); show.visible = tw >= .5; show.scale.setScalar(sIn);
+    const bp = document.getElementById("bprog"); if (bp) bp.style.width = Math.min(100, mt/PERIOD*100) + "%"; pts.forEach(s => { const u = s.userData; u.a += u.v*dt; s.position.set(Math.cos(u.a)*u.r, u.y+Math.sin(t/1400+u.ph)*.12, Math.sin(u.a)*u.r); }); R.render(S, C); requestAnimationFrame(loop); };
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false; }).observe(box);
+ } catch (e) { fallback(); }
+}
+
+// flower stories
+SRC.push(
+ ["s13","Jasminum sambac. Wikipedia (flowering, national flower, the Arabic name zanbaq).","https://en.wikipedia.org/wiki/Jasminum_sambac"],
+ ["s14","Arab News (2021). Saudi Arabia’s summer capital is adorned with millions of spring roses (Taif rose season of 45–60 days).","https://www.arabnews.com/node/1836611"],
+ ["s15","Arab News. Taif rose oil: 10,000–20,000 roses per copper pot for one tola of attar.","https://www.arabnews.com/node/373206"],
+ ["s16","Cananga odorata (ylang-ylang). Wikipedia (name origin, use in perfumery).","https://en.wikipedia.org/wiki/Cananga_odorata"],
+ ["s17","Magnolia champaca. Plants of the World Online, Royal Botanic Gardens Kew.","https://powo.science.kew.org/taxon/554657-1"],
+ ["s18","Michelia (PROSEA: Essential oils). Uses of champaca flowers in Southeast Asia.","https://uses.plantnet-project.org/en/Magnolia_figo_(PROSEA)"],
+ ["s19","Mimusops elengi (Bunga Tanjung). National Parks Board Singapore, Flora & Fauna Web.","https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3030"],
+ ["s20","Mimusops elengi: scent and extraction notes. Première Peau glossary.","https://premierepeau.com/pages/glossary-terms/mimusops-elengi"],
+ ["s21","AramcoWorld (1997). The Roses of Taif: al-Kindi, al-Razi and the history of rose distillation.","https://archive.aramcoworld.com/issue/199706/the.roses.of.taif.htm"],
+ ["s22","Asharq Al-Awsat. Taif rose water: picked before sunrise, used to wash the Kaaba twice a year.","https://eng-archive.aawsat.com/?p=55266695"]
+);
+Object.entries(PCR).forEach(([k, L]) => L.forEach((c, i) => SRC.push(["p-" + k + i, `Foto ${k}${i ? " (2)" : ""}: ${c[0]}, ${c[1]}, Wikimedia Commons.`, c[2]])));
+$("#srcs").innerHTML = SRC.map(r => `<li id="${r[0]}">${esc(r[1])} <a href="${r[2]}" target="_blank" rel="noopener"><span class="bm">Baca</span><span class="en">Read</span></a></li>`).join("");
+const STORY = {
+ melur:{lat:"Jasminum sambac · Arabian jasmine", s:[
+  ["Asal-usul","Origin","Berasal dari kawasan Bhutan hingga India, kemudian tersebar ke Semenanjung Arab, Asia Selatan dan Nusantara. Nama 'sambac' berasal daripada perkataan Arab zanbaq, iaitu minyak bunga melati.","Native from Bhutan to India, it spread to Arabia, South Asia and the Malay world. The name 'sambac' comes from the Arabic zanbaq, meaning jasmine flower oil.",13],
+  ["Dalam tradisi","In tradition","Bunga kebangsaan Filipina (sampaguita) dan salah satu bunga kebangsaan Indonesia (melati putih). Ia digunakan dalam minyak wangi dan teh melati.","National flower of the Philippines (sampaguita) and one of Indonesia’s national flowers (melati putih). It is used in perfume and jasmine tea.",13],
+  ["Bila ia harum","When it blooms","Melur mekar sekitar jam 6 hingga 8 malam dan tertutup semula pada waktu pagi, dalam tempoh 12 hingga 20 jam sahaja.","Jasmine opens around 6 to 8 in the evening and closes again by morning, within just 12 to 20 hours.",13],
+  ["Mengapa sukar disimpan","Why it is hard to keep","Kerana hanya mekar semalaman, keharuman bunga segar hilang menjelang pagi. Dalam botol, bau itu kekal.","Because it blooms for one night, the fresh flower’s scent is gone by morning. In a bottle, it stays.",0]]},
+ kenanga:{lat:"Cananga odorata · Ylang-ylang", s:[
+  ["Asal-usul","Origin","Pokok asli Filipina, Malaysia dan Indonesia hingga New Guinea. Nama saintifik 'Cananga' diambil daripada perkataan Melayu 'kenanga', manakala 'ylang-ylang' berasal daripada bahasa Tagalog ilang-ilang, bermaksud hutan belantara.","Native to the Philippines, Malaysia and Indonesia through New Guinea. The scientific name 'Cananga' comes from the Malay word 'kenanga', while 'ylang-ylang' comes from the Tagalog ilang-ilang, meaning wilderness.",16],
+  ["Dalam tradisi","In tradition","Digelar 'Ratu Minyak Wangi' kerana antara bahan semula jadi paling banyak digunakan dalam industri pewangi, termasuk dalam minyak wangi klasik Perancis yang terkenal di dunia.","Called the 'Queen of Perfumes', it is one of the most used natural materials in perfumery, including in France’s most famous classic perfumes.",16],
+  ["Bau dan rupa","Scent and look","Bunganya kuning kehijauan dan terkulai, dengan bau yang manis, hangat dan sedikit seperti buah.","Its drooping yellow-green flowers smell sweet, warm and slightly fruity.",0],
+  ["Dari Nusantara ke dunia","From our region to the world","Bunga yang tumbuh di rantau kita ini kini menjadi bahan rahsia pewangi mewah dunia. BUNGO membawanya pulang ke rumah Melayu.","This flower of our region became a secret of the world’s finest perfumes. BUNGO brings it back home.",0]]},
+ cempaka:{lat:"Magnolia champaca · Champaca", s:[
+  ["Asal-usul","Origin","Asli dari selatan India hingga selatan China tengah dan Kepulauan Sunda Kecil. Namanya berasal daripada perkataan Sanskrit campaka.","Native from southern India to south-central China and the Lesser Sunda Islands. Its name comes from the Sanskrit campaka.",17],
+  ["Dalam tradisi","In tradition","Bunga cempaka diselit di antara pakaian simpanan, ditabur di katil pengantin dan dibuat minyak rambut. Di Jawa ia dicampur dengan daun pandan untuk majlis adat.","Champaca flowers are tucked between stored clothes, scattered on bridal beds and made into hair oils. In Java they are mixed with pandan leaves for ceremonies.",18],
+  ["Bau dan rupa","Scent and look","Bunganya berwarna krim hingga kuning-oren dan sangat harum, sehingga minyaknya digunakan dalam minyak wangi mewah dunia.","Its cream to yellow-orange blossoms are so fragrant that their oil is used in some of the world’s finest perfumes.",17],
+  ["Lagu dan kenangan","Song and memory","Lagu rakyat Aceh 'Bungong Jeumpa' ditulis untuk memuji keindahan bunga cempaka.","The Acehnese folk song 'Bungong Jeumpa' was written in praise of the champaca flower.",0]]},
+ tanjung:{lat:"Mimusops elengi · Bullet wood", s:[
+  ["Asal-usul","Origin","Asli India, Myanmar dan Sri Lanka, dan kini ditanam di seluruh Asia Tenggara sebagai pokok teduhan tepi jalan.","Native to India, Myanmar and Sri Lanka, and now planted across Southeast Asia as a shady roadside tree.",19],
+  ["Bentuknya","Its form","Bunganya kecil berbentuk bintang dengan lapan kelopak, dan mahkotanya mempunyai 24 hujung.","Its small star-shaped flowers have eight petals and a crown with 24 points.",19],
+  ["Bila ia harum","When it blooms","Tanjung mekar pada waktu senja, semakin harum sepanjang malam, dan gugur ke tanah keesokan paginya.","Tanjung opens at twilight, grows more fragrant through the night, and falls to the ground the next morning.",19],
+  ["Mengapa sukar diperoleh","Why it is rare","Bunga yang gugur kekal harum beberapa hari, tetapi penyulingan air hampir tidak menghasilkan minyak. Baunya perlu diekstrak dengan kaedah lain yang lebih teliti.","Fallen flowers stay fragrant for days, yet water distillation yields almost no oil. Its scent must be captured with more careful methods.",20]]},
+ mawar:{lat:"Rosa damascena · Damask rose", s:[
+  ["Asal-usul","Origin","Nama 'damascena' dikaitkan dengan kota Damsyik. Penerangan terawal tentang penyulingan kelopak mawar ditulis oleh ahli falsafah Islam al-Kindi pada abad ke-9, dan al-Razi menghuraikan peralatannya pada abad ke-10.","The name 'damascena' is linked to Damascus. The first description of distilling rose petals was written by the Muslim philosopher al-Kindi in the 9th century, and al-Razi described more advanced equipment in the 10th.",21],
+  ["Dalam tradisi","In tradition","Air mawar dan minyak mawar dari Taif digunakan untuk membasuh Kaabah dua kali setahun. Di Iran, ia dikenali sebagai Gol-e Mohammadi.","Rose water and rose essence from Taif are used to wash the Kaaba twice a year. In Iran it is called Gol-e Mohammadi.",22],
+  ["Bila ia harum","When it blooms","Di Taif, mawar dipetik sebelum matahari terbit, ketika kelopaknya lembap dan paling harum.","In Taif, roses are picked before sunrise, when the petals are moist and most fragrant.",22],
+  ["Mengapa sukar diperoleh","Why it is rare","Musim mawar Taif hanya 45 hingga 60 hari, dan 10,000 hingga 20,000 kuntum disuling untuk satu tola minyak mawar.","The Taif rose season lasts only 45 to 60 days, and 10,000 to 20,000 roses are distilled for one tola of rose attar.",14]]}
+};
+let storyK = "melur", storyMode = "kisah";
+function setMore(m) { storyMode = m; $("#fsmore-bm").textContent = m === "kisah" ? "Apa kata kajian" : "← Kisah bunga"; $("#fsmore-en").textContent = m === "kisah" ? "What studies say" : "← Flower story"; }
+function showStudy(k) {
+ const f = FL.find(x => x.k === k); if (!f) return;
+ $("#fsbody").innerHTML = `<div class="fs"><b><span class="bm">Tahap bukti</span><span class="en">Evidence level</span></b><p><span class="ev" style="display:inline-flex"><i>${[1,2,3,4].map(n => `<span class="${n <= f.ev ? "on" : ""}"></span>`).join("")}</i><span class="bm">${EV[f.ev][0]}</span><span class="en">${EV[f.ev][1]}</span></span></p></div>`
+  + `<div class="fs"><b><span class="bm">Mood</span><span class="en">Mood</span></b><p><span class="bm">${f.mbm}</span><span class="en">${f.men}</span></p></div>`
+  + `<div class="fs"><b><span class="bm">Apa kata kajian tentang ${esc(f.bm)}</span><span class="en">What studies found on ${esc(f.en)}</span></b><ul class="fstudy">${f.f.map(x => `<li><span class="bm">${x[0]}</span><span class="en">${x[1]}</span>${x[2]}</li>`).join("")}</ul></div>`
+  + `<p class="fsrc"><span class="bm">Kajian ini tentang suasana dan perasaan, bukan rawatan perubatan.</span><span class="en">These studies are about mood and feeling, not medical treatment.</span></p>`;
+ $("#fsbody").scrollTop = 0; const bx = document.querySelector("#fsmodal .box"); if (bx) bx.scrollTop = 0;
+ setMore("kajian");
+}
+function openStory(k) {
+ storyK = k; setMore("kisah");
+ const st = STORY[k], s = SCENTS.find(x => x.k === k), c = COL[k];
+ const burst = Array.from({length: 16}, (_, i) => { const a = i/16*6.283 + Math.random()*.3, d = 120 + Math.random()*90; return `<span class="burst" style="background:${i % 3 ? c.p : c.e};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(.2 + Math.random()*.4).toFixed(2)}s"></span>`; }).join("");
+ $("#fart").innerHTML = `<div class="fl-g ph"><img src="${PH[k][0]}" alt="Bunga ${k} sebenar"></div>` + burst;
+ $("#fslat").textContent = st.lat;
+ $("#fst").textContent = "Bungo " + s.bm;
+ const cr = PCR[k], crd = cr.map((c, i) => `<a href="${c[2]}" target="_blank" rel="noopener">${esc(c[0])}</a> (${c[1]})`).join(", ");
+ $("#fsbody").innerHTML = `<figure class="fph"><img src="${PH[k][1]}" alt=""></figure>` + st.s.map(r => `<div class="fs"><b><span class="bm">${r[0]}</span><span class="en">${r[1]}</span></b><p><span class="bm">${r[2]}</span><span class="en">${r[3]}</span>${r[4] ? `<a class="cite" href="#s${r[4]}">[${r[4]}]</a>` : ""}</p></div>`).join("") + `<p class="fsrc"><span class="bm">Foto sebenar:</span><span class="en">Real photos:</span> ${crd}, <span class="bm">melalui</span><span class="en">via</span> Wikimedia Commons</p>`;
+ $("#fsmodal").classList.add("on"); $("#fsclose").focus();
+}
+const closeStory = () => $("#fsmodal").classList.remove("on");
+$("#fsmore").addEventListener("click", (e) => { e.stopPropagation(); if (storyMode === "kisah") showStudy(storyK); else openStory(storyK); });
+$("#fsclose").addEventListener("click", closeStory);
+$("#fsmodal").addEventListener("click", e => { if (e.target.id === "fsmodal" || e.target.closest("a")) closeStory(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeStory(); });
+$("#bouquet").addEventListener("click", e => { const g = e.target.closest(".pick"); if (g) openStory(g.dataset.k); });
+$("#bouquet").addEventListener("keydown", e => { const g = e.target.closest(".pick"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openStory(g.dataset.k); } });
+document.querySelectorAll(".fl").forEach((card, i) => {
+ const left = card.querySelector(".left"), k = FL[i].k;
+ const b = document.createElement("button"); b.type = "button"; b.className = "more"; b.innerHTML = '<span class="bm">Kisah penuh →</span><span class="en">Full story →</span>';
+ left.appendChild(b); left.addEventListener("click", () => openStory(k));
+});
+
+setLang(lang); renderInfak();
+}
+</script>
+</body>
+</html>

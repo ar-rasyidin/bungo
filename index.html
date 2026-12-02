@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms" data-l="bm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUNGO · Wangian Bunga</title>
+<meta name="description" content="BUNGO: penyebar wangian reed dan pati wangian daripada lima bunga Nusantara. 10% setiap jualan diinfakkan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Amiri&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#app">Langkau ke kandungan</a>
+<div class="topbar"><div class="wrap">
+  <span class="msg"><span class="bm">10% setiap pembelian diinfakkan · Penghantaran seluruh Malaysia</span><span class="en">10% of every purchase is given · Delivery across Malaysia</span></span>
+  <span class="lang" role="group" aria-label="Bahasa"><button type="button" data-lang="bm" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+</div></div>
+<header class="site">
+ <div class="wrap">
+  <button class="icon burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="#/" aria-label="BUNGO laman utama"><b>BUNGO</b><small>MALAYSIA</small></a>
+  <nav class="main" id="nav" aria-label="Utama">
+   <button type="button" data-mega="shop" aria-expanded="false"><span class="bm">Kedai</span><span class="en">Shop</span></button>
+   <button type="button" data-mega="learn" aria-expanded="false"><span class="bm">Belajar</span><span class="en">Learn</span></button>
+   <a href="#/tentang"><span class="bm">Tentang</span><span class="en">About</span></a>
+   <a class="gl" href="#/infak"><span class="bm">Infak 10%</span><span class="en">10% Giving</span></a>
+   <a class="gl" href="#/produk/pati-set"><span class="bm">Set Hadiah 5 Bunga</span><span class="en">5-Flower Gift Set</span></a>
+  </nav>
+  <div class="tools">
+   <button class="icon" type="button" id="sbtn" aria-label="Cari" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <a class="icon" href="#/troli" aria-label="Troli"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="ccount" hidden>0</span></a>
+  </div>
+ </div>
+ <div class="mega" id="mega-shop"><div class="wrap">
+  <div><h4><span class="bm">Kedai ikut jenis</span><span class="en">Shop by type</span></h4>
+   <div class="types">
+    <a href="#/kedai?c=reed"><img src="img/hero-melur.jpg" alt=""><span><span class="bm">Penyebar Wangian Reed</span><span class="en">Reed Diffusers</span></span></a>
+    <a href="#/kedai?c=pati"><img src="img/pati-melur.jpg" alt=""><span><span class="bm">Pati Wangian 10 ml</span><span class="en">Aroma Concentrates</span></span></a>
+    <a href="#/kedai?c=set"><img src="img/pati-open.jpg" alt=""><span><span class="bm">Set & Hadiah</span><span class="en">Sets & Gifts</span></span></a>
+    <a href="#/kedai"><img src="img/collection.jpg" alt=""><span><span class="bm">Semua produk</span><span class="en">All products</span></span></a>
+   </div></div>
+  <div><h4><span class="bm">Paling laris</span><span class="en">Best sellers</span></h4><ul class="best" id="bestlist"></ul></div>
+  <a class="feat" href="#/produk/pati-set"><img src="img/pati-open.jpg" alt="Set Pati Wangian 5 Bunga"><b><span class="bm">Set Pati Wangian 5 Bunga</span><span class="en">5-Flower Aroma Set</span></b><span>RM129 · <span class="bm">jimat 14%</span><span class="en">save 14%</span></span></a>
+ </div></div>
+ <div class="mega" id="mega-learn"><div class="wrap"><div class="learn-links">
+  <a href="#/belajar/bunga"><span class="bm">Kisah Lima Bunga</span><span class="en">The Five Flowers</span><span class="d"><span class="bm">Melur, Kenanga, Cempaka, Tanjung, Mawar</span><span class="en">Jasmine, ylang-ylang, champaca, bullet wood, rose</span></span></a>
+  <a href="#/belajar/hasil"><span class="bm">Dari Bunga ke Botol</span><span class="en">From Flower to Bottle</span><span class="d"><span class="bm">Bagaimana wangian dihasilkan</span><span class="en">How the scent is made</span></span></a>
+  <a href="#/belajar/kajian"><span class="bm">Apa Kata Kajian</span><span class="en">What Studies Found</span><span class="d"><span class="bm">Bau, emosi dan tidur</span><span class="en">Scent, mood and sleep</span></span></a>
+  <a href="#/belajar/sunnah"><span class="bm">Wangian dalam Islam</span><span class="en">Fragrance in Islam</span><span class="d"><span class="bm">Al-Quran dan hadis</span><span class="en">Quran and hadith</span></span></a>
+  <a href="#/belajar/harian"><span class="bm">Sehari bersama BUNGO</span><span class="en">A Day with BUNGO</span><span class="d"><span class="bm">Bunga untuk setiap waktu</span><span class="en">A flower for every hour</span></span></a>
+  <a href="#/soalan"><span class="bm">Soalan Lazim</span><span class="en">Questions</span><span class="d"><span class="bm">Produk, penghantaran dan infak</span><span class="en">Products, delivery and giving</span></span></a>
+ </div></div></div>
+ <div class="search" id="search"><div class="wrap" style="display:block;min-height:0">
+  <label for="sq" class="note"><span class="bm">Cari produk atau bunga</span><span class="en">Search products or flowers</span></label>
+  <input id="sq" type="search" autocomplete="off" placeholder="Melur, pati, set…">
+  <div class="sres" id="sres"></div>
+ </div></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site">
+ <div class="bg"><img src="img/photo-kenanga-2.jpg" alt="" loading="lazy"><div class="wrap">
+  <a class="logo" href="#/"><b>BUNGO</b><small>MALAYSIA</small></a>
+  <p class="mis"><span class="bm">Wangian bunga untuk rumah yang tenang. Setiap hembusan, satu ingatan untuk berselawat, dan 10% setiap jualan untuk infak.</span><span class="en">Flower fragrance for a calm home. Every breath a reminder to send blessings, and 10% of every sale given.</span></p>
+ </div></div>
+ <div class="low"><div class="wrap">
+  <div><h4><span class="bm">Kedai</span><span class="en">Shop</span></h4><a href="#/kedai?c=reed">Reed Diffuser 150 ml</a><a href="#/kedai?c=pati"><span class="bm">Pati Wangian 10 ml</span><span class="en">Aroma Concentrate 10 ml</span></a><a href="#/produk/pati-set"><span class="bm">Set 5 Bunga</span><span class="en">5-Flower Set</span></a></div>
+  <div><h4><span class="bm">Belajar</span><span class="en">Learn</span></h4><a href="#/belajar/bunga"><span class="bm">Kisah Lima Bunga</span><span class="en">The Five Flowers</span></a><a href="#/belajar/kajian"><span class="bm">Apa Kata Kajian</span><span class="en">What Studies Found</span></a><a href="#/belajar/sunnah"><span class="bm">Wangian dalam Islam</span><span class="en">Fragrance in Islam</span></a></div>
+  <div><h4><span class="bm">Bantuan</span><span class="en">Help</span></h4><a href="#/infak"><span class="bm">Infak 10%</span><span class="en">10% Giving</span></a><a href="#/soalan"><span class="bm">Soalan Lazim</span><span class="en">Questions</span></a><a href="#/troli"><span class="bm">Troli</span><span class="en">Cart</span></a></div>
+  <div><h4>BUNGO</h4><p>© 2026 BUNGO · Malaysia<br><span class="bm">Alamat syarikat dan talian khidmat pelanggan akan dikemas kini.</span><span class="en">Company address and customer line to be added.</span></p></div>
+ </div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><a href="#/troli"><span class="bm">Lihat troli</span><span class="en">View cart</span></a></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
