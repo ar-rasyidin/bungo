@@ -846,6 +846,7 @@ main{margin-left:212px}
   </div>
  </div>
 </div>
+<script src="../js/hq.js"></script>
 <script src="js/three.min.js"></script>
 <script>
 {
@@ -957,7 +958,8 @@ $("#f").addEventListener("submit", e => {
   `${T("Penghantaran", "Delivery")}: RM${sh}`, `${T("Jumlah", "Total")}: ${M(sub + sh)}`, `${T("Infak 10%", "Giving 10%")}: RM${(sub / 10).toFixed(2)} → ${infTo}`, `${T("Bayaran", "Payment")}: ${pm}`, "",
   v("#nm"), v("#ph"), v("#em"), `${v("#ad")}, ${v("#pc")} ${$("#st").value}`,
   $("#gift").checked ? T("Hadiah: kad ucapan, sembunyikan harga", "Gift: card, hide price") : ""].filter((x, i, a) => x || a[i - 1]).join("\n");
- if (CHECKOUT_URL) { const a = document.createElement("a"); a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); return; }
+ if (window.HQ) HQ.hantar('bungo', 'pesanan', {nama: v("#nm"), tel: v("#ph"), emel: v("#em"), pdpa: true, data: {laman: "reed diffuser (pra-tempahan)", jumlah: sub + sh, bayaran: pm, alamat: v("#ad") + ', ' + v("#pc") + ' ' + $("#st").value, ringkasan: orderText}});
+  if (CHECKOUT_URL) { const a = document.createElement("a"); a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); return; }
  $("#sumtxt").textContent = orderText; $("#amt").textContent = M(sub + sh);
  for (const [id, v2] of [["#m-fpx", "FPX"], ["#m-card", "Kad"], ["#m-wallet", "E-dompet"]]) $(id).hidden = pm !== v2;
  $("#stepPay").hidden = false; $("#stepDone").hidden = true; $("#err2").textContent = "";

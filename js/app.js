@@ -330,6 +330,7 @@ function mountCheckout() {
   if (!v("#nm") || v("#ph").replace(/\D/g, "").length < 9 || !/^\S+@\S+\.\S+$/.test(v("#em")) || !v("#ad") || !/^\d{5}$/.test(v("#pc"))) { $("#err").textContent = L("Lengkapkan nama, telefon, e-mel, alamat dan poskod 5 digit.", "Complete your name, phone, email, address and 5-digit postcode."); return; }
   const s = ship(), sub = subtotal(), pm = $("input[name=pm]:checked").value;
   const text = [L("Pesanan BUNGO", "BUNGO order"), ...lines().map(({p, n}) => `${p.bm} (${p.size}) x ${n} = ${M(p.price * n)}`), `${L("Penghantaran", "Delivery")}: ${s ? "RM" + s : L("Percuma", "Free")}`, `${L("Jumlah", "Total")}: ${M(sub + s)}`, `${L("Infak 10%", "Giving 10%")}: ${M(sub / 10)} → ${give.body}`, `${L("Bayaran", "Payment")}: ${pm}`, "", v("#nm"), v("#ph"), v("#em"), `${v("#ad")}, ${v("#pc")} ${$("#st").value}`, $("#gift").checked ? L("Hadiah: kad ucapan, sembunyikan harga", "Gift: card, hide price") : ""].filter((x, i, a) => x || a[i - 1]).join("\n");
+  if (window.HQ) HQ.hantar('bungo', 'pesanan', {nama: v("#nm"), tel: v("#ph"), emel: v("#em"), pdpa: true, data: {laman: "kedai", jumlah: sub + s, bayaran: pm, alamat: v("#ad") + ', ' + v("#pc") + ' ' + $("#st").value, ringkasan: text}});
   if (CHECKOUT_URL) { location.href = CHECKOUT_URL; return; }
   store.set("bungo2-last", text); cart = {}; saveCart(); location.hash = "#/terima-kasih";
  };

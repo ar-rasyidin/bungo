@@ -209,6 +209,7 @@ function renderOrder() {
   if (!v("#nm") || v("#ph").replace(/\D/g, "").length < 9 || !/^\S+@\S+\.\S+$/.test(v("#em")) || !v("#ad") || !/^\d{5}$/.test(v("#pc"))) { $("#err").textContent = L("Lengkapkan nama, telefon, e-mel, alamat dan poskod 5 digit.", "Complete your name, phone, email, address and 5-digit postcode."); return; }
   const s = EAST.includes($("#st").value) ? SHIPPING.east : SHIPPING.west, sub = subtotal();
   doneText = [L("Pesanan BUNGO (landing page)", "BUNGO order (landing page)"), ...lines().map(({p, n}) => `${p.bm} (${p.size}) x ${n} = ${M(p.price * n)}`), `${L("Penghantaran", "Delivery")}: ${s ? "RM" + s : L("Percuma", "Free")}`, `${L("Jumlah", "Total")}: ${M(sub + s)}`, `${L("Infak 10%", "Giving 10%")}: ${M(sub / 10)} → ${give.body}`, `${L("Bayaran", "Payment")}: ${$("input[name=pm]:checked").value}`, "", v("#nm"), v("#ph"), v("#em"), `${v("#ad")}, ${v("#pc")} ${$("#st").value}`].join("\n");
+  if (window.HQ) HQ.hantar('bungo', 'pesanan', {nama: v("#nm"), tel: v("#ph"), emel: v("#em"), pdpa: true, data: {laman: "landing page", jumlah: sub + s, alamat: v("#ad") + ', ' + v("#pc") + ' ' + $("#st").value, ringkasan: doneText}});
   if (CHECKOUT_URL) { location.href = CHECKOUT_URL; return; }
   cart = {}; saveCart(); renderOrder(); $("#tempah").scrollIntoView();
  };
